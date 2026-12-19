@@ -3,1010 +3,632 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Bidirectional coffee grinder setting converter anchored on the Comandante C40 MK4 with honest micron bounds, championship recipes, and pour timer." />
+  <meta name="theme-color" content="#0d0f12" />
   <title>Grind Converter — C40 Reference Model</title>
-
   <!-- Custom SVG Coffee-Cup Favicon & Apple Touch Icon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f59e0b'/%3E%3Cstop offset='100%25' stop-color='%23d97706'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2314171f'/%3E%3Cpath d='M16 24h24v16a12 12 0 0 1-12 12h0a12 12 0 0 1-12-12V24Z' fill='url(%23g)'/%3E%3Cpath d='M40 28h5a5 5 0 0 1 0 10h-5' fill='none' stroke='url(%23g)' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M22 14v5M28 11v8M34 14v5' fill='none' stroke='%23f59e0b' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f59e0b'/%3E%3Cstop offset='100%25' stop-color='%23d97706'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='%230b0c10'/%3E%3Cpath d='M44 68h68v44a34 34 0 0 1-34 34h0a34 34 0 0 1-34-34V68Z' fill='url(%23g)'/%3E%3Cpath d='M112 80h14a14 14 0 0 1 0 28h-14' fill='none' stroke='url(%23g)' stroke-width='11' stroke-linecap='round'/%3E%3Cpath d='M62 38v14M78 30v22M94 38v14' fill='none' stroke='%23f59e0b' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E" />
-
-  <!-- Tailwind CSS & Inter Font -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f59e0b'/%3E%3Cstop offset='100%25' stop-color='%23d97706'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M18 24h24v12a10 10 0 0 1-10 10h-4a10 10 0 0 1-10-10V24zm24 3h3a5 5 0 0 1 0 10h-3V27zM16 48h28v3H16z' fill='%230d0f12'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f59e0b'/%3E%3Cstop offset='100%25' stop-color='%23d97706'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M18 24h24v12a10 10 0 0 1-10 10h-4a10 10 0 0 1-10-10V24zm24 3h3a5 5 0 0 1 0 10h-3V27zM16 48h28v3H16z' fill='%230d0f12'/%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'sans-serif'] },
-          colors: {
-            base: '#0b0c10',
-            card: '#14171f',
-            elevated: '#1c202b',
-          }
-        }
-      }
-    };
-  </script>
-
   <style>
+    :root { color-scheme: dark; }
     body {
-      background-color: #0b0c10;
+      background: #0d0f12;
       color: #f3f4f6;
-      -webkit-tap-highlight-color: transparent;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-    .amber-text {
-      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .amber-bg {
+    .amber-grad {
       background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
     }
-    .micron-gradient {
-      background: linear-gradient(90deg, #38bdf8 0%, #f59e0b 48%, #d97706 78%, #ef4444 100%);
+    .glass-card {
+      background: rgba(24, 27, 33, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      height: 6px;
-      border-radius: 9999px;
-      background: #1c202b;
-      outline: none;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 20px;
-      height: 20px;
-      border-radius: 9999px;
-      background: linear-gradient(135deg, #f59e0b, #d97706);
-      border: 2px solid #0b0c10;
-      cursor: pointer;
-      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.45);
-    }
-    input[type="range"]::-moz-range-thumb {
-      width: 20px;
-      height: 20px;
-      border-radius: 9999px;
-      background: linear-gradient(135deg, #f59e0b, #d97706);
-      border: 2px solid #0b0c10;
-      cursor: pointer;
-    }
-    .drawer-content {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.25s ease;
-      opacity: 0;
-    }
-    .drawer-content.open {
-      grid-template-rows: 1fr;
-      opacity: 1;
-    }
-    .drawer-inner { overflow: hidden; }
-    .fade-in { animation: fadeIn 0.2s ease-out; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .modal-slide { animation: slideUp 0.26s cubic-bezier(0.16, 1, 0.3, 1); }
-    @keyframes slideUp {
-      from { opacity: 0; transform: translateY(32px); }
-      to { opacity: 1; transform: translateY(0); }
+    .micron-bar {
+      background: linear-gradient(90deg, #38bdf8 0%, #f59e0b 52%, #ef4444 100%);
     }
   </style>
 </head>
-<body class="min-h-screen font-sans antialiased pb-24 sm:pb-16">
-
-  <!-- Sticky Header -->
-  <header class="sticky top-0 z-30 bg-[#0b0c10]/90 backdrop-blur-md border-b border-white/5">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+<body class="min-h-screen antialiased">
+  <div class="max-w-5xl mx-auto px-4 py-6 space-y-6">
+    <!-- Header -->
+    <header class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
       <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl amber-bg flex items-center justify-center shadow-lg shadow-amber-500/20 shrink-0">
-          <svg class="w-5 h-5 text-[#0b0c10]" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8h1a4 4 0 110 8h-1M3 8h14v9a4 4 0 01-4 4H7a4 4 0 01-4-4V8zM6 2v2M10 2v2M14 2v2" />
-          </svg>
+        <div class="w-10 h-10 rounded-xl amber-grad flex items-center justify-center text-slate-950 font-bold shadow-lg">
+          ☕
         </div>
         <div>
-          <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-none text-white">
-            Grind <span class="amber-text">Converter</span>
-          </h1>
-          <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/10 border border-amber-500/25 text-amber-300">
-            C40 Reference Model
-          </span>
+          <div class="flex items-center gap-2">
+            <h1 class="text-xl font-bold tracking-tight">Grind Converter</h1>
+            <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
+              C40 Reference Model
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">Calibrated to Grind Conversion Chart.xlsx · Honest micron bounds</p>
         </div>
       </div>
 
-      <!-- Desktop Navigation -->
-      <nav class="hidden sm:flex items-center gap-1 p-1 rounded-xl bg-card border border-white/5">
-        <button data-nav="convert" onclick="switchTab('convert')" class="nav-btn px-4 py-1.5 rounded-lg text-xs font-semibold transition-all amber-bg text-[#0b0c10]">Convert</button>
-        <button data-nav="recipes" onclick="switchTab('recipes')" class="nav-btn px-4 py-1.5 rounded-lg text-xs font-semibold transition-all text-gray-400 hover:text-gray-200">Recipes</button>
-        <button data-nav="lab" onclick="switchTab('lab')" class="nav-btn px-4 py-1.5 rounded-lg text-xs font-semibold transition-all text-gray-400 hover:text-gray-200">Lab</button>
+      <nav class="flex items-center gap-1 bg-slate-900/90 p-1 rounded-xl border border-white/10">
+        <button data-tab="convert" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-amber-500 text-slate-950">Convert</button>
+        <button data-tab="recipes" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white">Recipes</button>
+        <button data-tab="lab" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white">Lab</button>
       </nav>
-    </div>
-  </header>
+    </header>
 
-  <main class="max-w-3xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
-    <!-- Toast Notification Banner -->
-    <div id="toast" class="hidden rounded-2xl bg-amber-500/10 border border-amber-500/25 px-4 py-3 flex items-center justify-between gap-3 fade-in">
-      <div class="flex items-center gap-2.5 text-xs text-amber-200">
-        <span class="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span>
-        <span id="toast-text">Loaded preset</span>
-      </div>
-      <button onclick="hideToast()" class="text-[11px] font-semibold text-amber-400 hover:text-amber-300">Dismiss</button>
-    </div>
+    <!-- Toast -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 border border-amber-500/40 text-amber-200 text-sm shadow-xl"></div>
 
-    <!-- ====================================================== -->
-    <!-- TAB 1: CONVERT (Clean & Spacious, NO Quick Presets)    -->
-    <!-- ====================================================== -->
-    <section id="tab-convert" class="space-y-6 fade-in">
-      <div class="rounded-3xl bg-card border border-white/5 p-6 sm:p-7 shadow-xl space-y-6">
-        <!-- Source & Target Dropdowns + Swap -->
-        <div class="grid grid-cols-1 sm:grid-cols-11 gap-3 items-center">
-          <div class="sm:col-span-5">
-            <label for="source-grinder" class="block text-[11px] font-semibold uppercase tracking-wider text-gray-500 mb-1.5">From Grinder</label>
-            <select id="source-grinder" onchange="onGrinderChange()"
-              class="w-full rounded-xl bg-base border border-white/10 px-3.5 py-2.5 text-sm font-medium text-gray-100 focus:outline-none focus:border-amber-500/60 transition-colors"></select>
-          </div>
-
-          <div class="sm:col-span-1 flex justify-center sm:pt-5">
-            <button onclick="swapGrinders()" title="Swap grinders"
-              class="w-10 h-10 rounded-full bg-base hover:bg-elevated border border-white/10 flex items-center justify-center text-amber-400 transition-transform active:scale-95">
-              <svg class="w-4 h-4 rotate-90 sm:rotate-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
-              </svg>
+    <!-- TAB 1: CONVERT -->
+    <main id="tab-convert" class="space-y-6">
+      <section class="glass-card rounded-2xl p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Bounds Policy</span>
+            <button id="toggleStrictBtn" class="px-3 py-1 rounded-lg text-xs font-medium bg-amber-500/20 text-amber-300 border border-amber-500/40">
+              Strict Honest Mode: ON
             </button>
           </div>
-
-          <div class="sm:col-span-5">
-            <label for="target-grinder" class="block text-[11px] font-semibold uppercase tracking-wider text-gray-500 mb-1.5">To Grinder</label>
-            <select id="target-grinder" onchange="onGrinderChange()"
-              class="w-full rounded-xl bg-base border border-white/10 px-3.5 py-2.5 text-sm font-medium text-gray-100 focus:outline-none focus:border-amber-500/60 transition-colors"></select>
-          </div>
+          <button id="openBoundsModalBtn" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200">
+            Manage Pins &amp; Bounds
+          </button>
         </div>
 
-        <!-- Synchronized Input & Target Display -->
-        <div class="pt-5 border-t border-white/5 space-y-5">
-          <div class="grid grid-cols-2 gap-6 items-end">
-            <div>
-              <label for="source-val" class="block text-[11px] font-semibold uppercase tracking-wider text-gray-500 mb-1.5">
-                Setting <span id="source-unit" class="text-gray-600">(clicks)</span>
-              </label>
-              <input id="source-val" type="number" step="1" value="25" oninput="onNumberInput()"
-                class="w-full rounded-2xl bg-base border border-white/10 px-4 py-3 text-3xl sm:text-4xl font-extrabold text-white tabular-nums focus:outline-none focus:border-amber-500/60 transition-colors" />
-            </div>
-
-            <div class="text-right pb-1">
-              <div class="text-[11px] font-semibold uppercase tracking-wider text-amber-500/80 mb-1">
-                Equivalent <span id="target-unit" class="text-amber-500/50">(dial)</span>
-              </div>
-              <div id="target-val" class="text-4xl sm:text-5xl font-extrabold amber-text tabular-nums leading-none">4.8</div>
-              <div id="target-sub" class="text-[11px] text-gray-500 mt-1.5 tabular-nums">C40 ~25 clicks &bull; ~677 µm</div>
+        <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-4 items-end">
+          <div class="space-y-2">
+            <label class="text-xs text-slate-400 font-medium">Source Grinder</label>
+            <select id="srcSelect" class="w-full rounded-xl bg-slate-950 border border-white/10 px-3 py-2.5 text-sm"></select>
+            <div class="flex items-center gap-3 pt-1">
+              <input id="srcInput" type="number" step="0.1" value="25" class="w-28 rounded-xl bg-slate-950 border border-white/10 px-3 py-2 text-sm font-semibold tabular-nums" />
+              <input id="srcSlider" type="range" min="1" max="40" step="0.5" value="25" class="flex-1 accent-amber-500" />
             </div>
           </div>
 
-          <!-- Synchronized Range Slider -->
-          <div>
-            <input id="source-slider" type="range" min="10" max="40" step="1" value="25" oninput="onSliderInput()" class="w-full" />
-            <div class="flex justify-between text-[10px] text-gray-500 mt-1.5 tabular-nums">
-              <span id="slider-min">10</span>
-              <span id="slider-mid">25</span>
-              <span id="slider-max">40</span>
-            </div>
-          </div>
-
-          <!-- Out-of-range Warning -->
-          <div id="range-warning" class="hidden rounded-xl bg-red-500/10 border border-red-500/25 px-3.5 py-2.5 text-xs text-red-300 flex items-center gap-2">
-            <span>⚠️</span>
-            <span id="range-warning-text">Target grinder may not go this fine/coarse.</span>
-          </div>
-        </div>
-
-        <!-- Collapsible Dial-In & Scale Tools Drawer (Closed by Default) -->
-        <div class="pt-4 border-t border-white/5">
-          <button id="drawer-toggle" onclick="toggleDrawer()" aria-expanded="false"
-            class="w-full flex items-center justify-between py-1 text-xs font-semibold text-gray-300 hover:text-amber-300 transition-colors">
-            <span class="flex items-center gap-2">
-              <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
-              </svg>
-              Dial-In &amp; Scale Tools
-            </span>
-            <svg id="drawer-chevron" class="w-4 h-4 text-gray-500 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-            </svg>
+          <button id="swapBtn" title="Swap grinders" class="mx-auto md:mb-1 w-10 h-10 rounded-xl bg-white/5 hover:bg-amber-500/20 border border-white/10 flex items-center justify-center text-amber-300">
+            ⇄
           </button>
 
-          <div id="dialin-drawer" class="drawer-content">
-            <div class="drawer-inner pt-5 space-y-6">
-              <!-- Tool 1: Interactive Taste Compass -->
+          <div class="space-y-2">
+            <label class="text-xs text-slate-400 font-medium">Target Grinder</label>
+            <select id="dstSelect" class="w-full rounded-xl bg-slate-950 border border-white/10 px-3 py-2.5 text-sm"></select>
+            <div class="rounded-xl bg-slate-950/90 border border-white/10 px-4 py-3 flex items-center justify-between">
               <div>
-                <div class="flex items-center justify-between mb-2.5">
-                  <span class="text-[11px] font-semibold uppercase tracking-wider text-gray-400">Taste Compass</span>
-                  <span id="compass-status" class="text-[11px] text-gray-500">Adjust based on cup taste</span>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <button onclick="nudgeTaste(-2, 'sour')"
-                    class="px-4 py-2.5 rounded-xl bg-base hover:bg-sky-500/10 border border-white/5 hover:border-sky-400/40 text-xs font-medium text-sky-300 transition-all text-left flex items-center justify-between">
-                    <span>Too Sour / Fast?</span>
-                    <span class="text-[11px] font-bold text-sky-400">Finer (-2)</span>
-                  </button>
-                  <button onclick="nudgeTaste(2, 'bitter')"
-                    class="px-4 py-2.5 rounded-xl bg-base hover:bg-orange-500/10 border border-white/5 hover:border-orange-400/40 text-xs font-medium text-orange-300 transition-all text-left flex items-center justify-between">
-                    <span>Too Bitter / Slow?</span>
-                    <span class="text-[11px] font-bold text-orange-400">Coarser (+2)</span>
-                  </button>
-                </div>
-                <p id="compass-reason" class="text-[11px] text-gray-400 mt-2 hidden leading-relaxed"></p>
+                <div id="dstValue" class="text-2xl font-bold tabular-nums text-amber-400">4.8</div>
+                <div id="dstMeta" class="text-xs text-slate-400">~677.2 µm · Chart range 251.1–1400 µm</div>
               </div>
+              <span id="dstBadge" class="hidden text-xs font-semibold px-2.5 py-1 rounded-full"></span>
+            </div>
+          </div>
+        </div>
 
-              <!-- Tool 2: Visual Micron Ruler -->
-              <div class="pt-4 border-t border-white/5">
-                <div class="flex items-center justify-between mb-4">
-                  <span class="text-[11px] font-semibold uppercase tracking-wider text-gray-400">Visual Micron Ruler</span>
-                  <span id="ruler-micron-label" class="text-xs font-bold amber-text tabular-nums">~677 µm</span>
-                </div>
-                <div class="relative pt-4 pb-1">
-                  <div id="ruler-dot" class="absolute top-0 -translate-x-1/2 transition-all duration-300" style="left: 45%;">
-                    <div class="w-3.5 h-3.5 rounded-full bg-white shadow-md shadow-black/60 border-2 border-base"></div>
-                  </div>
-                  <div class="h-2 w-full rounded-full micron-gradient opacity-90"></div>
-                  <div class="grid grid-cols-3 text-[11px] text-gray-500 mt-2">
-                    <span>Table Salt</span>
-                    <span class="text-center">Kosher Salt</span>
-                    <span class="text-right">Coarse Sea Salt</span>
-                  </div>
-                </div>
+        <div id="rangeWarning" class="hidden rounded-xl px-4 py-3 text-xs border"></div>
+
+        <!-- Collapsible Dial-In & Scale Drawer -->
+        <div class="border-t border-white/10 pt-4">
+          <button id="drawerToggle" class="w-full flex items-center justify-between text-sm font-medium text-slate-200 hover:text-amber-300">
+            <span>⚙️ Dial-In &amp; Scale Tools (Taste Compass · Micron Ruler · Dose Scaler)</span>
+            <span id="drawerChevron">▾</span>
+          </button>
+          <div id="drawerPanel" class="hidden mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="rounded-xl bg-slate-950/70 border border-white/10 p-4 space-y-2.5">
+              <div class="text-xs font-semibold text-slate-300">Taste Compass</div>
+              <div class="flex gap-2">
+                <button id="nudgeFiner" class="flex-1 py-2 rounded-lg text-xs bg-sky-500/15 text-sky-300 border border-sky-500/30">Sour / Fast (−1 C40)</button>
+                <button id="nudgeCoarser" class="flex-1 py-2 rounded-lg text-xs bg-amber-500/15 text-amber-300 border border-amber-500/30">Bitter / Slow (+1 C40)</button>
               </div>
-
-              <!-- Tool 3: Dose & Ratio Scaler -->
-              <div class="pt-4 border-t border-white/5 flex flex-wrap items-center justify-between gap-4">
-                <div>
-                  <div class="flex items-center gap-2">
-                    <span class="text-[11px] font-semibold uppercase tracking-wider text-gray-400">Dose &amp; Ratio Scaler</span>
-                    <span id="ratio-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/25 tabular-nums">1:16</span>
-                  </div>
-                  <div id="dose-nudge" class="text-[11px] text-gray-500 mt-1">1:16 ratio &bull; Standard bed depth</div>
-                </div>
-                <div class="flex items-center gap-3 bg-base border border-white/10 rounded-xl px-2.5 py-1.5">
-                  <button onclick="stepDose(-1)" class="w-8 h-8 rounded-lg bg-elevated hover:bg-white/10 text-white font-bold flex items-center justify-center transition-colors">−</button>
-                  <div class="text-center min-w-[90px]">
-                    <span id="dose-g" class="text-sm font-bold text-white tabular-nums">15</span><span class="text-xs text-gray-400">g</span>
-                    <span class="text-gray-600 mx-1">/</span>
-                    <span id="water-g" class="text-sm font-bold text-amber-400 tabular-nums">240</span><span class="text-xs text-amber-500/70">g</span>
-                  </div>
-                  <button onclick="stepDose(1)" class="w-8 h-8 rounded-lg bg-elevated hover:bg-white/10 text-white font-bold flex items-center justify-center transition-colors">+</button>
-                </div>
+            </div>
+            <div class="rounded-xl bg-slate-950/70 border border-white/10 p-4 space-y-2.5">
+              <div class="flex justify-between text-xs">
+                <span class="font-semibold text-slate-300">Micron Ruler</span>
+                <span id="micronLabel" class="text-amber-300 font-mono">677.2 µm</span>
+              </div>
+              <div class="relative h-2.5 rounded-full micron-bar">
+                <div id="micronMarker" class="absolute -top-1 w-4 h-4 rounded-full bg-white border-2 border-slate-950 shadow" style="left:48%"></div>
+              </div>
+              <div class="flex justify-between text-[10px] text-slate-500">
+                <span>Espresso</span><span>Pour-Over</span><span>Coarse</span>
+              </div>
+            </div>
+            <div class="rounded-xl bg-slate-950/70 border border-white/10 p-4 space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold text-slate-300">Dose &amp; Ratio Scaler</span>
+                <span id="ratioReadout" class="text-amber-300 font-mono">1:16.0</span>
+              </div>
+              <div class="flex items-center gap-2 text-xs">
+                <label class="text-slate-400">Dose (g)</label>
+                <input id="doseInput" type="number" min="5" max="100" step="0.5" value="15" class="w-16 rounded bg-slate-900 border border-white/10 px-2 py-1" />
+                <label class="text-slate-400">Water (g)</label>
+                <input id="waterInput" type="number" min="50" max="1500" step="5" value="240" class="w-20 rounded bg-slate-900 border border-white/10 px-2 py-1" />
               </div>
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <!-- Pinned Grinders Table -->
-      <div>
-        <div class="flex items-center justify-between mb-3 px-1">
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-gray-400">Pinned Grinders</h2>
-          <button onclick="openPinsModal()" class="text-xs font-semibold text-amber-400 hover:text-amber-300 transition-colors">Manage Pins</button>
+      <!-- Pinned Grinders -->
+      <section class="glass-card rounded-2xl p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-300">Pinned Grinders Comparison</h2>
+          <span class="text-xs text-slate-500">Honest chart bounds applied</span>
         </div>
-        <div class="rounded-2xl bg-card border border-white/5 overflow-hidden">
-          <div id="pinned-list" class="divide-y divide-white/5"></div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="text-xs text-slate-400 border-b border-white/10">
+              <tr>
+                <th class="py-2 pr-4">Grinder</th>
+                <th class="py-2 pr-4">Equivalent</th>
+                <th class="py-2 pr-4">Chart Range (µm)</th>
+                <th class="py-2">Status</th>
+              </tr>
+            </thead>
+            <tbody id="pinnedBody" class="divide-y divide-white/5"></tbody>
+          </table>
         </div>
+      </section>
+    </main>
+
+    <!-- TAB 2: RECIPES -->
+    <section id="tab-recipes" class="hidden space-y-5">
+      <div class="glass-card rounded-2xl p-4 flex flex-wrap gap-3 items-center justify-between">
+        <div class="flex flex-wrap gap-2 flex-1">
+          <input id="recipeSearch" type="text" placeholder="Search brewer, coffee, competition..." class="rounded-xl bg-slate-950 border border-white/10 px-3 py-2 text-sm min-w-[210px]" />
+          <select id="countryFilter" class="rounded-xl bg-slate-950 border border-white/10 px-3 py-2 text-sm">
+            <option value="">All Countries</option>
+          </select>
+          <select id="dripperFilter" class="rounded-xl bg-slate-950 border border-white/10 px-3 py-2 text-sm">
+            <option value="">All Drippers</option>
+          </select>
+        </div>
+        <button id="addRecipeBtn" class="px-4 py-2 rounded-xl amber-grad text-slate-950 font-semibold text-sm">+ Add Recipe</button>
       </div>
+      <div id="recipesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
 
-    <!-- ====================================================== -->
-    <!-- TAB 2: RECIPES (NO Championship/Cup Filter Pills)      -->
-    <!-- ====================================================== -->
-    <section id="tab-recipes" class="hidden space-y-5 fade-in">
-      <!-- Search, Country, Dripper, Sort & + Add Recipe -->
-      <div class="rounded-2xl bg-card border border-white/5 p-4 space-y-3">
-        <div class="flex flex-wrap items-center gap-2.5">
-          <input id="recipe-search" type="search" oninput="renderRecipes()" placeholder="Search brewer, competition, coffee, method..."
-            class="flex-1 min-w-[200px] rounded-xl bg-base border border-white/10 px-3.5 py-2 text-xs text-gray-100 placeholder-gray-500 focus:outline-none focus:border-amber-500/60" />
-          <button onclick="openAddRecipeModal()"
-            class="shrink-0 px-3.5 py-2 rounded-xl amber-bg text-[#0b0c10] text-xs font-bold shadow-md hover:opacity-95 transition-opacity">
-            + Add Recipe
-          </button>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <select id="filter-country" onchange="renderRecipes()" class="rounded-xl bg-base border border-white/10 px-3 py-2 text-xs font-medium text-gray-200 focus:outline-none focus:border-amber-500/60">
-            <option value="all">All Countries</option>
-          </select>
-          <select id="filter-dripper" onchange="renderRecipes()" class="rounded-xl bg-base border border-white/10 px-3 py-2 text-xs font-medium text-gray-200 focus:outline-none focus:border-amber-500/60">
-            <option value="all">All Drippers</option>
-          </select>
-          <select id="sort-recipes" onchange="renderRecipes()" class="rounded-xl bg-base border border-white/10 px-3 py-2 text-xs font-medium text-gray-200 focus:outline-none focus:border-amber-500/60">
-            <option value="year-desc">Newest First</option>
-            <option value="year-asc">Oldest First</option>
-            <option value="brewer-asc">Brewer A–Z</option>
-            <option value="ratio-asc">Tightest Ratio</option>
-          </select>
-          <span id="recipe-count" class="ml-auto text-[11px] text-gray-500 font-medium"></span>
-        </div>
+    <!-- TAB 3: LAB -->
+    <section id="tab-lab" class="hidden space-y-5">
+      <div class="flex flex-wrap gap-2">
+        <button data-lab="winners" class="lab-sub px-4 py-2 rounded-xl text-sm font-medium bg-amber-500 text-slate-950">Winners &amp; Bean History</button>
+        <button data-lab="pairings" class="lab-sub px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-300 border border-white/10">Brewer Pairings</button>
+        <button data-lab="water" class="lab-sub px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-300 border border-white/10">Water / PPM</button>
       </div>
-
-      <!-- Recipe Card Grid -->
-      <div id="recipes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      <div id="labContent" class="space-y-4"></div>
     </section>
-
-    <!-- ====================================================== -->
-    <!-- TAB 3: LAB (Winners | Pairings | Water / PPM)          -->
-    <!-- ====================================================== -->
-    <section id="tab-lab" class="hidden space-y-5 fade-in">
-      <div class="flex gap-2">
-        <button data-lab="winners" onclick="switchLab('winners')" class="lab-btn px-4 py-1.5 rounded-full text-xs font-semibold amber-bg text-[#0b0c10] transition-all">Winners</button>
-        <button data-lab="pairings" onclick="switchLab('pairings')" class="lab-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-card border border-white/10 text-gray-300 hover:text-white transition-all">Pairings</button>
-        <button data-lab="water" onclick="switchLab('water')" class="lab-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-card border border-white/10 text-gray-300 hover:text-white transition-all">Water / PPM</button>
-      </div>
-
-      <!-- Lab View 1: Winners (Bean History 2011–2026) -->
-      <div id="lab-winners" class="space-y-4 fade-in"></div>
-
-      <!-- Lab View 2: Expanded Pairings Matrix -->
-      <div id="lab-pairings" class="hidden divide-y divide-white/5 rounded-3xl bg-card border border-white/5 overflow-hidden fade-in"></div>
-
-      <!-- Lab View 3: Water / PPM Guide (Replaces Filters) -->
-      <div id="lab-water" class="hidden space-y-4 fade-in">
-        <div class="rounded-3xl bg-card border border-white/5 overflow-hidden">
-          <div class="px-6 py-4 border-b border-white/5">
-            <h3 class="text-sm font-bold text-white">Water, Minerals &amp; PPM Guide</h3>
-            <p class="text-xs text-gray-400 mt-0.5">How GH (Magnesium/Calcium) and KH (Bicarbonate buffer) affect extraction and grind size.</p>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs">
-              <thead class="text-[11px] uppercase tracking-wider text-gray-500 border-b border-white/5">
-                <tr>
-                  <th class="px-5 py-3 font-semibold">Profile</th>
-                  <th class="px-5 py-3 font-semibold">Target PPM</th>
-                  <th class="px-5 py-3 font-semibold">GH / KH Balance</th>
-                  <th class="px-5 py-3 font-semibold">Cup &amp; Grind Nudge</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-white/5">
-                <tr>
-                  <td class="px-5 py-4 font-bold text-white whitespace-nowrap">Ultra-Low Competition</td>
-                  <td class="px-5 py-4 text-amber-400 font-semibold whitespace-nowrap">35–60 ppm</td>
-                  <td class="px-5 py-4 text-gray-300">Low GH, very low KH (10–20)</td>
-                  <td class="px-5 py-4 text-gray-400">Used by <strong class="text-gray-200">George Peng (40 ppm)</strong>. Sparkling floral acidity; grind slightly <span class="text-amber-300 font-semibold">finer (-1 click)</span> if tea-like.</td>
-                </tr>
-                <tr>
-                  <td class="px-5 py-4 font-bold text-white whitespace-nowrap">Balanced Light / Competition</td>
-                  <td class="px-5 py-4 text-sky-400 font-semibold whitespace-nowrap">65–95 ppm</td>
-                  <td class="px-5 py-4 text-gray-300">Moderate Mg+Ca, low KH (20–30)</td>
-                  <td class="px-5 py-4 text-gray-400">Used by <strong class="text-gray-200">Nguyễn Mạnh Khiêm (70 ppm)</strong>. Sweet clarity across most light roasts; <span class="text-gray-200 font-semibold">Baseline (0)</span>.</td>
-                </tr>
-                <tr>
-                  <td class="px-5 py-4 font-bold text-white whitespace-nowrap">SCA Standard Range</td>
-                  <td class="px-5 py-4 text-gray-300 font-semibold whitespace-nowrap">75–150 ppm</td>
-                  <td class="px-5 py-4 text-gray-300">GH 50–85 / KH 30–40</td>
-                  <td class="px-5 py-4 text-gray-400">Balanced body and sweetness. Good daily reference for washed &amp; honey coffees.</td>
-                </tr>
-                <tr>
-                  <td class="px-5 py-4 font-bold text-white whitespace-nowrap">Third Wave Water (Light)</td>
-                  <td class="px-5 py-4 text-gray-300 font-semibold whitespace-nowrap">~130–150 ppm</td>
-                  <td class="px-5 py-4 text-gray-300">Higher Mg+Ca hardness</td>
-                  <td class="px-5 py-4 text-gray-400">Boosts sweetness on dense light roasts; can mute delicate florals if diluted 1:1. Try <span class="text-orange-300 font-semibold">+1 click coarser</span> if heavy.</td>
-                </tr>
-                <tr>
-                  <td class="px-5 py-4 font-bold text-white whitespace-nowrap">APAX LAB / Lotus Drops</td>
-                  <td class="px-5 py-4 text-amber-300 font-semibold whitespace-nowrap">80–140 ppm</td>
-                  <td class="px-5 py-4 text-gray-300">Custom Mg / Ca / K blends</td>
-                  <td class="px-5 py-4 text-gray-400">Used by <strong class="text-gray-200">Carlos Escobar (135 ppm APAX LAB)</strong> to tune juiciness (Mg) vs. creaminess (Ca) post-brew.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Mobile Bottom Navigation -->
-  <nav class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-[#0b0c10]/95 backdrop-blur-md border-t border-white/5 px-4 py-2.5">
-    <div class="grid grid-cols-3 gap-2 max-w-sm mx-auto">
-      <button data-nav="convert" onclick="switchTab('convert')" class="nav-btn py-2 rounded-xl text-xs font-semibold amber-bg text-[#0b0c10] transition-all">Convert</button>
-      <button data-nav="recipes" onclick="switchTab('recipes')" class="nav-btn py-2 rounded-xl text-xs font-semibold text-gray-400 transition-all">Recipes</button>
-      <button data-nav="lab" onclick="switchTab('lab')" class="nav-btn py-2 rounded-xl text-xs font-semibold text-gray-400 transition-all">Lab</button>
-    </div>
-  </nav>
-
-  <!-- Manage Pins Modal -->
-  <div id="pins-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4">
-    <div class="modal-slide w-full sm:max-w-md max-h-[85vh] flex flex-col rounded-t-3xl sm:rounded-3xl bg-card border border-white/10 shadow-2xl overflow-hidden">
-      <div class="px-6 py-4 border-b border-white/5 flex items-center justify-between">
-        <h3 class="text-sm font-bold text-white">Manage Pinned Grinders</h3>
-        <button onclick="closePinsModal()" class="w-8 h-8 rounded-full bg-base hover:bg-elevated text-gray-400 hover:text-white flex items-center justify-center">✕</button>
-      </div>
-      <div id="pins-checkboxes" class="p-5 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
-      <div class="px-6 py-4 border-t border-white/5 flex justify-end gap-2">
-        <button onclick="resetDefaultPins()" class="px-3.5 py-2 rounded-xl bg-base border border-white/10 text-xs font-semibold text-gray-300 hover:text-white">Reset Defaults</button>
-        <button onclick="closePinsModal()" class="px-4 py-2 rounded-xl amber-bg text-[#0b0c10] text-xs font-bold">Done</button>
-      </div>
-    </div>
   </div>
 
-  <!-- Add Custom Recipe Modal -->
-  <div id="add-recipe-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4">
-    <div class="modal-slide w-full sm:max-w-md max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-card border border-white/10 p-6 shadow-2xl space-y-4">
+  <!-- BOUNDS & PINS MODAL -->
+  <div id="boundsModal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-sm font-bold text-white">Add Custom Recipe</h3>
-        <button onclick="closeAddRecipeModal()" class="w-8 h-8 rounded-full bg-base hover:bg-elevated text-gray-400 hover:text-white flex items-center justify-center">✕</button>
+        <h3 class="text-lg font-bold">Manage Pins &amp; Micron Bounds</h3>
+        <button id="closeBoundsModal" class="text-slate-400 hover:text-white text-xl">✕</button>
       </div>
-      <form onsubmit="saveCustomRecipe(event)" class="space-y-3 text-xs">
-        <input id="rec-brewer" required placeholder="Brewer / Recipe Name" class="w-full rounded-xl bg-base border border-white/10 px-3.5 py-2.5 text-white placeholder-gray-500" />
-        <input id="rec-coffee" required placeholder="Coffee / Notes" class="w-full rounded-xl bg-base border border-white/10 px-3.5 py-2.5 text-white placeholder-gray-500" />
-        <div class="grid grid-cols-2 gap-2.5">
-          <input id="rec-dripper" required placeholder="Dripper (e.g. V60)" class="rounded-xl bg-base border border-white/10 px-3.5 py-2.5 text-white placeholder-gray-500" />
-          <input id="rec-temp" value="93°C" placeholder="Temp (e.g. 93°C)" class="rounded-xl bg-base border border-white/10 px-3.5 py-2.5 text-white placeholder-gray-500" />
-        </div>
-        <div class="grid grid-cols-2 gap-2.5">
-          <select id="rec-grinder" class="rounded-xl bg-base border border-white/10 px-3 py-2.5 text-white"></select>
-          <input id="rec-setting" type="number" step="0.1" value="25" required placeholder="Setting" class="rounded-xl bg-base border border-white/10 px-3.5 py-2.5 text-white" />
-        </div>
-        <div class="grid grid-cols-2 gap-2.5">
-          <input id="rec-dose" type="number" step="0.5" value="15" required placeholder="Dose (g)" class="rounded-xl bg-base border border-white/10 px-3.5 py-2.5 text-white" />
-          <input id="rec-water" type="number" step="1" value="240" required placeholder="Water (g)" class="rounded-xl bg-base border border-white/10 px-3.5 py-2.5 text-white" />
-        </div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeAddRecipeModal()" class="px-4 py-2.5 rounded-xl bg-base border border-white/10 text-gray-300 font-semibold">Cancel</button>
-          <button type="submit" class="px-5 py-2.5 rounded-xl amber-bg text-[#0b0c10] font-bold">Save Recipe</button>
-        </div>
-      </form>
+      <div id="boundsList" class="space-y-2"></div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="resetBoundsBtn" class="px-3 py-2 rounded-xl text-xs bg-white/5 border border-white/10">Reset to Chart Defaults</button>
+        <button id="saveBoundsBtn" class="px-4 py-2 rounded-xl text-xs amber-grad text-slate-950 font-semibold">Save Changes</button>
+      </div>
     </div>
   </div>
 
-  <!-- Slide-Up Pour Timer Modal -->
-  <div id="timer-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4">
-    <div class="modal-slide w-full sm:max-w-sm rounded-t-3xl sm:rounded-3xl bg-card border border-white/10 p-6 shadow-2xl space-y-5">
+  <!-- POUR TIMER MODAL -->
+  <div id="timerModal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl max-w-md w-full p-6 space-y-5">
       <div class="flex items-center justify-between">
         <div>
-          <div class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Pour Timer</div>
-          <h3 id="timer-title" class="text-sm font-bold text-white mt-0.5">Brew Session</h3>
+          <div id="timerTitle" class="font-bold text-lg">Pour Timer</div>
+          <div id="timerSub" class="text-xs text-slate-400"></div>
         </div>
-        <div class="flex items-center gap-2">
-          <button id="beep-toggle" onclick="toggleBeep()" class="px-2.5 py-1 rounded-lg bg-base border border-white/10 text-[10px] font-semibold text-amber-400">Beep: ON</button>
-          <button onclick="closeTimer()" class="w-8 h-8 rounded-full bg-base hover:bg-elevated text-gray-400 hover:text-white flex items-center justify-center">✕</button>
+        <button id="closeTimerModal" class="text-slate-400 hover:text-white text-xl">✕</button>
+      </div>
+      <div class="text-center py-4 rounded-2xl bg-slate-950 border border-white/10">
+        <div id="timerClock" class="text-5xl font-bold font-mono text-amber-400">00:00</div>
+        <div id="timerStage" class="text-sm text-slate-300 mt-2">Ready</div>
+      </div>
+      <div class="flex gap-3">
+        <button id="timerToggleBtn" class="flex-1 py-2.5 rounded-xl amber-grad text-slate-950 font-semibold">Start</button>
+        <button id="timerResetBtn" class="px-4 py-2.5 rounded-xl bg-white/10 text-sm">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD RECIPE MODAL -->
+  <div id="recipeModal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold">Add Custom Recipe</h3>
+        <button id="closeRecipeModal" class="text-slate-400 hover:text-white text-xl">✕</button>
+      </div>
+      <div class="space-y-2.5 text-sm">
+        <input id="newBrewer" type="text" placeholder="Brewer / Name" class="w-full rounded-xl bg-slate-950 border border-white/10 px-3 py-2" />
+        <input id="newCoffee" type="text" placeholder="Coffee / Origin" class="w-full rounded-xl bg-slate-950 border border-white/10 px-3 py-2" />
+        <input id="newDripper" type="text" placeholder="Dripper (e.g. V60)" class="w-full rounded-xl bg-slate-950 border border-white/10 px-3 py-2" />
+        <div class="grid grid-cols-3 gap-2">
+          <input id="newDose" type="number" value="15" placeholder="Dose g" class="rounded-xl bg-slate-950 border border-white/10 px-3 py-2" />
+          <input id="newWater" type="number" value="240" placeholder="Water g" class="rounded-xl bg-slate-950 border border-white/10 px-3 py-2" />
+          <input id="newC40" type="number" value="25" placeholder="C40 clicks" class="rounded-xl bg-slate-950 border border-white/10 px-3 py-2" />
         </div>
       </div>
-
-      <div class="text-center py-6 rounded-2xl bg-base border border-white/5">
-        <div id="timer-stage" class="text-[11px] font-bold uppercase tracking-widest text-amber-400">Bloom</div>
-        <div id="timer-clock" class="text-5xl font-extrabold text-white tabular-nums mt-1">00:00</div>
-        <div id="timer-target" class="text-xs text-gray-400 mt-2">Pour to 45g</div>
-      </div>
-
-      <div id="timer-steps-list" class="divide-y divide-white/5 text-xs rounded-2xl bg-base border border-white/5 overflow-hidden max-h-48 overflow-y-auto"></div>
-
-      <div class="grid grid-cols-2 gap-3">
-        <button id="timer-btn" onclick="toggleTimer()" class="py-3 rounded-xl amber-bg text-[#0b0c10] font-bold text-sm">Start</button>
-        <button onclick="resetTimer()" class="py-3 rounded-xl bg-base border border-white/10 text-gray-200 font-bold text-sm hover:bg-elevated">Reset</button>
+      <div class="flex justify-end gap-2">
+        <button id="saveRecipeBtn" class="px-4 py-2 rounded-xl amber-grad text-slate-950 font-semibold text-sm">Save Recipe</button>
       </div>
     </div>
   </div>
 
   <script>
-    // =========================================================================
-    // 1. ALL 33 GRINDERS LOCKED TO EXACT Grind conversion chart.xlsx ANCHORS
-    //    REF_C40 = [10, 15, 20, 25, 30, 35, 40]
-    //    Microns = [266, 396, 540, 677, 807, 943, 1080]
-    // =========================================================================
-    const REF_C40 = [10, 15, 20, 25, 30, 35, 40];
-    const REF_MICRONS = [266, 396, 540, 677, 807, 943, 1080];
-
-    const GRINDERS = {
-      // Tested spreadsheet anchors (exact match)
-      c40:             { brand: 'Comandante',  name: 'C40 MK4',        unit: 'clicks', step: 1,   dec: 0, curve: [10, 15, 20, 25, 30, 35, 40] },
-      k_ultra:         { brand: '1Zpresso',    name: 'K-Ultra',        unit: 'dial',   step: 0.1, dec: 1, curve: [3.5, 5.2, 7.1, 8.9, 10.6, 12.4, 14.2] },
-      k_max:           { brand: '1Zpresso',    name: 'K-Max',          unit: 'dial',   step: 0.1, dec: 1, curve: [3.3, 4.9, 6.7, 8.4, 10.0, 11.7, 13.4] },
-      zp6_dial:        { brand: '1Zpresso',    name: 'ZP6 Special',    unit: 'dial',   step: 0.1, dec: 1, curve: [0.3, 1.7, 3.3, 4.8, 6.2, 7.7, 9.1] },
-      x_ultra:         { brand: '1Zpresso',    name: 'X-Ultra',        unit: 'clicks', step: 1,   dec: 0, curve: [60, 90, 125, 150, 170, 190, 220] },
-      j_ultra:         { brand: '1Zpresso',    name: 'J-Ultra',        unit: 'clicks', step: 1,   dec: 0, curve: [140, 210, 275, 320, 370, 420, 480] },
-      q2:              { brand: '1Zpresso',    name: 'Q2',             unit: 'clicks', step: 1,   dec: 0, curve: [10, 14, 18, 22, 25, 28, 36] },
-      // Timemore
-      tm_c2:           { brand: 'Timemore',    name: 'C2',             unit: 'clicks', step: 1,   dec: 0, curve: [10, 14, 19, 23, 27, 30, 36] },
-      tm_c3:           { brand: 'Timemore',    name: 'C3',             unit: 'clicks', step: 1,   dec: 0, curve: [8, 11, 14, 17, 20, 23, 28] },
-      tm_s3:           { brand: 'Timemore',    name: 'S3',             unit: 'dial',   step: 1,   dec: 0, curve: [15, 35, 55, 70, 80, 85, 90] },
-      sculptor_64s:    { brand: 'Timemore',    name: 'Sculptor 064S',  unit: 'dial',   step: 0.1, dec: 1, curve: [2.0, 4.2, 6.5, 8.8, 11.0, 13.5, 16.0] },
-      sculptor_078:    { brand: 'Timemore',    name: 'Sculptor 078',   unit: 'dial',   step: 0.1, dec: 1, curve: [3.0, 5.2, 7.5, 9.6, 11.8, 14.0, 16.0] },
-      sculptor_78s:    { brand: 'Timemore',    name: 'Sculptor 078S',  unit: 'dial',   step: 0.1, dec: 1, curve: [2.2, 4.4, 6.6, 8.8, 11.0, 13.5, 16.0] },
-      // Fellow (Ode Gen 2: 10->1.0, 25->5.2, 35->8.2 | Ode Gen 1: 20->1.0, 40->7.1)
-      ode_gen1:        { brand: 'Fellow',      name: 'Ode Gen 1',      unit: 'dial',   step: 0.1, dec: 1, c40: [20, 40], curve: [1.0, 7.1] },
-      fellow_ode_gen2: { brand: 'Fellow',      name: 'Ode Gen 2',      unit: 'dial',   step: 0.1, dec: 1, c40: [10, 25, 35], curve: [1.0, 5.2, 8.2] },
-      opus:            { brand: 'Fellow',      name: 'Opus',           unit: 'dial',   step: 0.1, dec: 1, curve: [2.0, 4.0, 5.5, 7.0, 8.5, 10.0, 11.0] },
-      // Baratza (Encore exact spreadsheet anchors)
-      baratza_encore:  { brand: 'Baratza',     name: 'Encore',         unit: 'dial',   step: 1,   dec: 0, curve: [1, 7, 11, 15, 19, 28, 40] },
-      encore_esp:      { brand: 'Baratza',     name: 'Encore ESP',     unit: 'dial',   step: 1,   dec: 0, curve: [14, 19, 24, 28, 32, 36, 40] },
-      virtuoso:        { brand: 'Baratza',     name: 'Virtuoso+',      unit: 'dial',   step: 1,   dec: 0, curve: [6, 11, 16, 21, 26, 31, 37] },
-      // KINGrinder
-      king_k6:         { brand: 'KINGrinder',  name: 'K6',             unit: 'clicks', step: 1,   dec: 0, curve: [40, 65, 88, 105, 120, 135, 150] },
-      king_k7:         { brand: 'KINGrinder',  name: 'K7',             unit: 'clicks', step: 1,   dec: 0, curve: [35, 60, 82, 98, 112, 125, 140] },
-      // Turin
-      df54:            { brand: 'Turin',       name: 'DF54',           unit: 'dial',   step: 1,   dec: 0, curve: [15, 32, 48, 60, 70, 80, 90] },
-      df64_g2:         { brand: 'Turin',       name: 'DF64 Gen 2',     unit: 'dial',   step: 1,   dec: 0, curve: [20, 40, 58, 68, 75, 82, 90] },
-      // Niche
-      niche_zero:      { brand: 'Niche',       name: 'Zero',           unit: 'dial',   step: 1,   dec: 0, curve: [18, 32, 43, 50, 56, 62, 65] },
-      // Wilfa
-      wilfa_unif:      { brand: 'Wilfa',       name: 'Uniform',        unit: 'dial',   step: 1,   dec: 0, curve: [10, 16, 21, 26, 31, 36, 41] },
-      // Option-O
-      lagom_mini:      { brand: 'Option-O',    name: 'Lagom Mini',     unit: 'dial',   step: 0.5, dec: 1, curve: [6, 12, 18, 24, 30, 35, 40] },
-      // Varia
-      varia_vs3:       { brand: 'Varia',       name: 'VS3 Gen 2',      unit: 'dial',   step: 0.5, dec: 1, curve: [2.0, 5.0, 8.0, 11.0, 14.0, 17.0, 20.0] },
-      // Fiorenzato
-      pietro_m:        { brand: 'Fiorenzato',  name: 'Pietro M-Modal', unit: 'dial',   step: 0.1, dec: 1, curve: [2.0, 4.0, 5.5, 6.8, 8.0, 9.0, 10.0] },
-      pietro_b:        { brand: 'Fiorenzato',  name: 'Pietro B-Modal', unit: 'dial',   step: 0.1, dec: 1, curve: [1.5, 3.5, 5.0, 6.4, 7.8, 9.0, 10.0] },
-      // Kinu
-      kinu_m47:        { brand: 'Kinu',        name: 'M47',            unit: 'dial',   step: 1,   dec: 0, curve: [10, 17, 24, 31, 38, 44, 50] },
-      // MHW-3BOMBER
-      blade_r3:        { brand: 'MHW-3BOMBER', name: 'Blade R3',       unit: 'clicks', step: 1,   dec: 0, curve: [20, 38, 56, 74, 90, 105, 120] },
-      // Hario & Porlex
-      hario_skerton:   { brand: 'Hario',       name: 'Skerton',        unit: 'clicks', step: 1,   dec: 0, curve: [3, 6, 9, 12, 15, 18, 20] },
-      porlex_mini:     { brand: 'Porlex',      name: 'Mini',           unit: 'clicks', step: 1,   dec: 0, curve: [2, 4, 7, 9, 12, 14, 16] },
+    const STORAGE_KEYS = {
+      pins: 'grind_converter_pinned_v1',
+      bounds: 'grind_converter_bounds_v1',
+      strict: 'grind_converter_strict_v1',
+      customRecipes: 'grind_converter_custom_recipes_v1'
     };
 
-    // =========================================================================
-    // 2. COMPLETE RECIPES LIBRARY
-    //    WBrC 2011–2026 + National Champions + Influencers + AeroPress + Origami
-    // =========================================================================
-    const BASE_RECIPES = [
-      // --- World Brewers Cup 2011–2026 ---
-      { id: 'wbrc-2026-1', competition: 'World Brewers Cup', discipline: 'Filter', medal: '🥇', place: '1st', year: 2026, city: 'Brussels', brewer: 'Nas Jaafar', country: 'Malaysia', coffee: 'Panama Finca Nuguo Geisha (~700 µm, Natural Anaerobic)', dripper: 'UFO V3 + Hario Switch', dose: 15, water: 200, temp: '92°C', grinder: 'c40', setting: 25,
-        steps: [{ t: 0, w: 45, note: 'Bloom (Switch closed)' }, { t: 40, w: 120, note: 'Open valve, 1st pour' }, { t: 85, w: 165, note: 'Gentle center pour' }, { t: 120, w: 200, note: 'Close 15s, drain' }] },
-      { id: 'wbrc-2026-2', competition: 'World Brewers Cup', discipline: 'Filter', medal: '🥈', place: '2nd', year: 2026, city: 'Brussels', brewer: 'Simon Gautherin', country: 'Australia', coffee: 'Panama Geisha (~1000 µm, 1:14)', dripper: 'Conical Hybrid', dose: 15, water: 210, temp: '92–96°C', grinder: 'c40', setting: 32,
-        steps: [{ t: 0, w: 45, note: 'Bloom' }, { t: 45, w: 130, note: '1st spiral pour' }, { t: 90, w: 210, note: 'Final pour & drain' }] },
-      { id: 'wbrc-2026-3', competition: 'World Brewers Cup', discipline: 'Filter', medal: '🥉', place: '3rd', year: 2026, city: 'Brussels', brewer: 'Bavis Kwong', country: 'Hong Kong SAR', coffee: 'Panama Geisha', dripper: 'Solo Dripper', dose: 15, water: 240, temp: '92°C', grinder: 'c40', setting: 25,
-        steps: [{ t: 0, w: 45, note: 'Bloom' }, { t: 40, w: 140, note: 'Spiral pour' }, { t: 90, w: 240, note: 'Finish pour' }] },
-      { id: 'wbrc-2025-1', competition: 'World Brewers Cup', discipline: 'Filter', medal: '🥇', place: '1st', year: 2025, city: 'Jakarta', brewer: 'George Peng', country: 'Chinese Taipei', coffee: 'Triple Roast Blend Panama Geisha (40 ppm water)', dripper: 'Solo Dripper + Melodrip', dose: 15, water: 225, temp: '96°C → 80°C', grinder: 'c40', setting: 26,
-        steps: [{ t: 0, w: 45, note: 'Bloom at 96°C' }, { t: 45, w: 125, note: 'Melodrip pour 93°C' }, { t: 95, w: 185, note: 'Low agitation pour' }, { t: 135, w: 225, note: 'Cool finish 80°C' }] },
-      { id: 'wbrc-2024-1', competition: 'World Brewers Cup', discipline: 'Filter', medal: '🥇', place: '1st', year: 2024, city: 'Chicago', brewer: 'Martin Wölfl', country: 'Austria', coffee: 'Finca El Paraíso Pink Bourbon', dripper: 'Orea V4', dose: 16, water: 250, temp: '93°C', grinder: 'c40', setting: 27,
-        steps: [{ t: 0, w: 50, note: 'Bloom' }, { t: 45, w: 120, note: 'Melodrip pour 1' }, { t: 90, w: 190, note: 'Melodrip pour 2' }, { t: 135, w: 250, note: 'Final pour' }] },
-      { id: 'wbrc-2023-1', competition: 'World Brewers Cup', discipline: 'Filter', medal: '🥇', place: '1st', year: 2023, city: 'Athens', brewer: 'Carlos Medina', country: 'Chile', coffee: 'Colombia Finca El Diviso Sidra', dripper: 'Origami Air S', dose: 15.5, water: 250, temp: '91°C', grinder: 'c40', setting: 25,
-        steps: [{ t: 0, w: 50, note: 'Bloom' }, { t: 40, w: 100, note: 'Pour 1' }, { t: 80, w: 150, note: 'Pour 2' }, { t: 120, w: 200, note: 'Pour 3' }, { t: 160, w: 250, note: 'Final pour' }] },
-      { id: 'wbrc-2022-1', competition: 'World Brewers Cup', discipline: 'Filter', medal: '🥇', place: '1st', year: 2022, city: 'Melbourne', brewer: 'Shih Yuan Hsu (Sherry)', country: 'Chinese Taipei', coffee: 'Alishan Zhuo-Wu Geisha (Natural)', dripper: 'Timemore B75', dose: 14, water: 200, temp: '70°C & 95°C', grinder: 'c40', setting: 26,
-        steps: [{ t: 0, w: 40, note: 'Bloom at 95°C' }, { t: 40, w: 110, note: 'Pour 1 at 95°C' }, { t: 85, w: 160, note: 'Pour 2 at 95°C' }, { t: 120, w: 200, note: 'Cool finish 70°C' }] },
-      { id: 'wbrc-2021-1', competition: 'World Brewers Cup', discipline: 'Filter', medal: '🥇', place: '1st', year: 2021, city: 'Milan', brewer: 'Matt Winton', country: 'Switzerland', coffee: 'Colombia Eugenioides (Natural)', dripper: 'Hario V60', dose: 20, water: 300, temp: '88°C / 93°C', grinder: 'c40', setting: 29,
-        steps: [{ t: 0, w: 60, note: 'Pour 1 (93°C)' }, { t: 40, w: 120, note: 'Pour 2 (93°C)' }, { t: 75, w: 180, note: 'Pour 3 (88°C)' }, { t: 110, w: 240, note: 'Pour 4 (88°C)' }, { t: 145, w: 300, note: 'Pour 5 (88°C)' }] },
-      { id: 'wbrc-2019-1', competition: 'World Brewers Cup', discipline: 'Filter', medal: '🥇', place: '1st', year: 2019, city: 'Boston', brewer: 'Du Jianing', country: 'China', coffee: 'Panama Elida Estate Geisha', dripper: 'Hario V60', dose: 16, water: 260, temp: '93°C', grinder: 'c40', setting: 25,
-        steps: [{ t: 0, w: 45, note: 'Bloom' }, { t: 30, w: 135, note: 'Fast spiral pour' }, { t: 75, w: 200, note: 'Center pour' }, { t: 110, w: 260, note: 'Final pour' }] },
-      { id: 'wbrc-2018-1', competition: 'World Brewers Cup', discipline: 'Filter', medal: '🥇', place: '1st', year: 2018, city: 'Belo Horizonte', brewer: 'Emi Fukahori', country: 'Switzerland', coffee: 'Panama La Esmeralda Geisha', dripper: 'Gina Hybrid', dose: 17, water: 220, temp: '80°C → 95°C', grinder: 'c40', setting: 25,
-        steps: [{ t: 0, w: 50, note: 'Bloom (immersion, 80°C)' }, { t: 45, w: 150, note: 'Open valve, 95°C' }, { t: 90, w: 220, note: 'Close valve & drain' }] },
-      { id: 'wbrc-2017-1', competition: 'World Brewers Cup', discipline: 'Filter', medal: '🥇', place: '1st', year: 2017, city: 'Budapest', brewer: 'Chad Wang', country: 'Chinese Taipei', coffee: 'Panama Ninety Plus Perci', dripper: 'Hario V60', dose: 15, water: 250, temp: '92°C', grinder: 'c40', setting: 24,
-        steps: [{ t: 0, w: 30, note: 'Bloom' }, { t: 30, w: 150, note: 'Spiral pour' }, { t: 90, w: 250, note: 'Final center pour' }] },
-      { id: 'wbrc-2016-1', competition: 'World Brewers Cup', discipline: 'Filter', medal: '🥇', place: '1st', year: 2016, city: 'Dublin', brewer: 'Tetsu Kasuya', country: 'Japan', coffee: 'Panama Geisha (Classic 4:6)', dripper: 'Hario V60', dose: 20, water: 300, temp: '92°C', grinder: 'c40', setting: 32,
-        steps: [{ t: 0, w: 60, note: '4:6 — 1st pour (acidity)' }, { t: 45, w: 120, note: '4:6 — 2nd pour (sweetness)' }, { t: 90, w: 180, note: 'Strength 1' }, { t: 135, w: 240, note: 'Strength 2' }, { t: 180, w: 300, note: 'Strength 3' }] },
-      { id: 'wbrc-2015-1', competition: 'World Brewers Cup', discipline: 'Filter', medal: '🥇', place: '1st', year: 2015, city: 'Gothenburg', brewer: 'Odd-Steinar Tøllefsen', country: 'Norway', coffee: 'Kenya / Ethiopia Washed (Nordic Light)', dripper: 'Hario V60', dose: 18, water: 300, temp: '94°C', grinder: 'c40', setting: 25,
-        steps: [{ t: 0, w: 50, note: 'Bloom' }, { t: 40, w: 180, note: 'Steady spiral pour' }, { t: 95, w: 300, note: 'Final pour' }] },
-      { id: 'wbrc-2014-1', competition: 'World Brewers Cup', discipline: 'Filter', medal: '🥇', place: '1st', year: 2014, city: 'Rimini', brewer: 'Stefanos Domatiotis', country: 'Greece', coffee: 'Ethiopia Yirgacheffe Washed', dripper: 'Hario V60', dose: 17, water: 250, temp: '93°C', grinder: 'c40', setting: 24,
-        steps: [{ t: 0, w: 40, note: 'Bloom' }, { t: 35, w: 140, note: '1st pour' }, { t: 85, w: 250, note: '2nd pour' }] },
-      { id: 'wbrc-2013-1', competition: 'World Brewers Cup', discipline: 'Filter', medal: '🥇', place: '1st', year: 2013, city: 'Melbourne', brewer: 'Erin McCarthy', country: 'USA', coffee: 'Ethiopia Worka Washed', dripper: 'Kalita Wave 185', dose: 21, water: 350, temp: '95°C', grinder: 'c40', setting: 26,
-        steps: [{ t: 0, w: 50, note: 'Bloom' }, { t: 35, w: 200, note: 'Pulse pour' }, { t: 90, w: 350, note: 'Final pulse' }] },
-      { id: 'wbrc-2012-1', competition: 'World Brewers Cup', discipline: 'Filter', medal: '🥇', place: '1st', year: 2012, city: 'Vienna', brewer: 'Matt Perger', country: 'Australia', coffee: 'Ethiopia Ardi Natural', dripper: 'Hario V60', dose: 12, water: 200, temp: '97°C', grinder: 'c40', setting: 20,
-        steps: [{ t: 0, w: 50, note: 'Bloom & gentle stir' }, { t: 30, w: 100, note: 'Pour to 100g' }, { t: 60, w: 200, note: 'Final pour' }] },
-      { id: 'wbrc-2011-1', competition: 'World Brewers Cup', discipline: 'Filter', medal: '🥇', place: '1st', year: 2011, city: 'Maastricht', brewer: 'Keith O\'Sullivan', country: 'Ireland', coffee: 'Classic Single-Origin Washed Filter', dripper: 'Hario V60', dose: 15, water: 250, temp: '93°C', grinder: 'c40', setting: 24,
-        steps: [{ t: 0, w: 45, note: 'Bloom' }, { t: 35, w: 150, note: '1st pour' }, { t: 80, w: 250, note: 'Final pour' }] },
-
-      // --- Notable National Champions ---
-      { id: 'nat-ca-2026', competition: 'Canadian National Brewers Cup', discipline: 'Filter', medal: '🥇', place: '1st', year: 2026, city: 'Canada', brewer: 'Paprik Liu', country: 'Canada', coffee: 'Mauricio Shattah Nitrogen-Flushed Anaerobic Natural (Sibarist B3)', dripper: 'NextLevel Pulsar + Hario Switch', dose: 15, water: 225, temp: '92°C', grinder: 'c40', setting: 26,
-        steps: [{ t: 0, w: 45, note: 'Immersion bloom (closed)' }, { t: 45, w: 135, note: 'Open Pulsar/Switch pour' }, { t: 95, w: 225, note: 'Final gentle pour' }] },
-      { id: 'nat-au-2026', competition: 'Australian Brewers Cup', discipline: 'Filter', medal: '🥇', place: '1st', year: 2026, city: 'Australia', brewer: 'Simon Gautherin', country: 'Australia', coffee: 'National Champion Filter (~1000 µm, 1:14, 18–22% EY)', dripper: 'Conical Filter', dose: 15, water: 210, temp: '92–96°C', grinder: 'c40', setting: 32,
-        steps: [{ t: 0, w: 45, note: 'Bloom (94°C)' }, { t: 45, w: 130, note: '1st pour' }, { t: 90, w: 210, note: 'Final pour' }] },
-      { id: 'nat-au-2025-jason', competition: 'V60 Brewers Cup Australia', discipline: 'Hybrid', medal: '🥇', place: '1st', year: 2025, city: 'Australia', brewer: 'Jason Kim', country: 'Australia', coffee: 'Switch 02 High-Dose Concentrate + Bypass (90°C→70°C)', dripper: 'Hario Switch 02', dose: 40, water: 250, temp: '90°C → 70°C', grinder: 'c40', setting: 28,
-        steps: [{ t: 0, w: 100, note: 'Immersion bloom (90°C)' }, { t: 45, w: 180, note: 'Open valve, pour 90°C' }, { t: 95, w: 250, note: 'Bypass/finish 70°C' }] },
-      { id: 'nat-jp-2026', competition: 'Japan Brewers Cup', discipline: 'Filter', medal: '🥇', place: '1st', year: 2026, city: 'Japan', brewer: 'Megumi Nagasaki', country: 'Japan', coffee: 'Colombia Negrita Geisha Anaerobic Natural (1200 µm, 7×30g)', dripper: 'Conical Dripper', dose: 17.5, water: 210, temp: '90°C → 75°C', grinder: 'c40', setting: 36,
-        steps: [{ t: 0, w: 30, note: 'Pour 1 (90°C)' }, { t: 30, w: 60, note: 'Pour 2 (90°C)' }, { t: 60, w: 90, note: 'Pour 3 (90°C)' }, { t: 90, w: 120, note: 'Pour 4 (90°C)' }, { t: 120, w: 150, note: 'Pour 5 (75°C)' }, { t: 150, w: 180, note: 'Pour 6 (75°C)' }, { t: 180, w: 210, note: 'Pour 7 (75°C)' }] },
-      { id: 'nat-vn-2026', competition: 'Vietnam National Brewers Cup', discipline: 'Filter', medal: '🥇', place: '1st', year: 2026, city: 'Vietnam', brewer: 'Nguyễn Mạnh Khiêm', country: 'Vietnam', coffee: 'Panama Geisha (70 ppm water, 1:15)', dripper: 'Timemore Crystal Eye Vector', dose: 14, water: 210, temp: '92°C', grinder: 'c40', setting: 25,
-        steps: [{ t: 0, w: 45, note: 'Immersion bloom' }, { t: 45, w: 140, note: 'Max flow 2nd pour' }, { t: 90, w: 210, note: 'Slow flow 3rd pour' }] },
-      { id: 'nat-co-2025', competition: 'Colombian Brewers Cup', discipline: 'Filter', medal: '🥇', place: '1st', year: 2025, city: 'Colombia', brewer: 'Carlos Escobar', country: 'Colombia', coffee: 'Finca Las Flores Sidra Natural Thermoshock (135 ppm APAX LAB)', dripper: 'Origami Air', dose: 15, water: 240, temp: '91°C', grinder: 'c40', setting: 25,
-        steps: [{ t: 0, w: 45, note: 'Bloom' }, { t: 40, w: 140, note: 'Spiral pour' }, { t: 90, w: 240, note: 'Final pour' }] },
-      { id: 'nat-us-2024', competition: 'US Brewers Cup', discipline: 'Filter', medal: '🥇', place: '1st', year: 2024, city: 'USA', brewer: 'US National Showcase', country: 'USA', coffee: 'Washed / Natural Light Roast Geisha', dripper: 'Orea V4', dose: 15, water: 245, temp: '93°C', grinder: 'c40', setting: 25,
-        steps: [{ t: 0, w: 45, note: 'Bloom' }, { t: 45, w: 145, note: 'Pour 1' }, { t: 95, w: 245, note: 'Pour 2' }] },
-      { id: 'nat-fr-2024', competition: 'French Brewers Cup', discipline: 'Filter', medal: '🥇', place: '1st', year: 2024, city: 'France', brewer: 'French National Showcase', country: 'France', coffee: 'Clean Washed Specialty Light Roast', dripper: 'Hario V60', dose: 15, water: 250, temp: '94°C', grinder: 'c40', setting: 24,
-        steps: [{ t: 0, w: 45, note: 'Bloom' }, { t: 40, w: 150, note: '1st pour' }, { t: 90, w: 250, note: 'Final pour' }] },
-
-      // --- Influencer & Community Classics ---
-      { id: 'inf-hoff-1cup', competition: 'Influencer / Classic', discipline: 'Pour-over', medal: '★', year: 2022, brewer: 'James Hoffmann — Better 1-Cup V60', country: 'UK', coffee: 'Universal Light-Medium Filter (5-pour pulse)', dripper: 'Hario V60', dose: 15, water: 250, temp: '95–100°C', grinder: 'c40', setting: 22,
-        steps: [{ t: 0, w: 50, note: 'Bloom & swirl' }, { t: 45, w: 100, note: 'Pour to 100g' }, { t: 70, w: 150, note: 'Pour to 150g' }, { t: 95, w: 200, note: 'Pour to 200g' }, { t: 120, w: 250, note: 'Final pour & swirl' }] },
-      { id: 'inf-hoff-ult', competition: 'Influencer / Classic', discipline: 'Pour-over', medal: '★', year: 2019, brewer: 'James Hoffmann — Ultimate V60', country: 'UK', coffee: 'Classic 30g / 500g Morning Batch', dripper: 'Hario V60', dose: 30, water: 500, temp: '95–100°C', grinder: 'c40', setting: 26,
-        steps: [{ t: 0, w: 60, note: 'Bloom & swirl' }, { t: 45, w: 300, note: 'Pour to 60%' }, { t: 75, w: 500, note: 'Pour to 100% & stir' }] },
-      { id: 'inf-lance-121', competition: 'Influencer / Classic', discipline: 'Pour-over', medal: '★', year: 2023, brewer: 'Lance Hedrick — 1-2-1 Pour', country: 'USA', coffee: 'High-Clarity Light Roast (Long Bloom)', dripper: 'Hario V60', dose: 15, water: 250, temp: '93–96°C', grinder: 'c40', setting: 26,
-        steps: [{ t: 0, w: 45, note: '3× Bloom (long rest)' }, { t: 90, w: 250, note: 'Single continuous pour' }] },
-      { id: 'inf-gagne-ap', competition: 'Influencer / Classic', discipline: 'Immersion', medal: '★', year: 2021, brewer: 'Jonathan Gagné — AeroPress', country: 'Canada', coffee: '10-Minute Long Immersion (Prismo/No-Bypass)', dripper: 'AeroPress Standard', dose: 18, water: 270, temp: '96–99°C', grinder: 'c40', setting: 22,
-        steps: [{ t: 0, w: 270, note: 'Pour all & stir' }, { t: 300, w: 270, note: 'Gentle swirl at 5:00' }, { t: 540, w: 270, note: 'Slow press (30s)' }] },
-      { id: 'inf-rao-v60', competition: 'Influencer / Classic', discipline: 'Pour-over', medal: '★', year: 2018, brewer: 'Scott Rao — V60 Method', country: 'USA', coffee: 'Flat-Bed Even Extraction Pour', dripper: 'Hario V60', dose: 20, water: 330, temp: '94°C', grinder: 'c40', setting: 23,
-        steps: [{ t: 0, w: 60, note: 'Bloom & excavate' }, { t: 45, w: 330, note: 'Single main pour & Rao spin' }] },
-      { id: 'inf-spro-sw', competition: 'Influencer / Classic', discipline: 'Hybrid', medal: '★', year: 2022, brewer: 'Sprometheus — Hybrid Switch', country: 'USA', coffee: 'Percolation → Immersion Sweet Profile', dripper: 'Hario Switch 02', dose: 15, water: 240, temp: '93°C', grinder: 'c40', setting: 25,
-        steps: [{ t: 0, w: 50, note: 'Open valve bloom' }, { t: 40, w: 120, note: 'Open pour to 120g' }, { t: 75, w: 240, note: 'Close valve & steep 45s' }] },
-
-      // --- Origami Cup & World AeroPress Championship ---
-      { id: 'origami-2025-1', competition: 'Origami Cup', discipline: 'Conical', medal: '🥇', place: '1st', year: 2025, city: 'Tokyo', brewer: 'Origami Cup Showcase', country: 'Japan', coffee: 'Clarity Washed Light Roast (Kalita 185)', dripper: 'Origami Dripper M', dose: 15, water: 240, temp: '93°C', grinder: 'c40', setting: 24,
-        steps: [{ t: 0, w: 45, note: 'Bloom' }, { t: 40, w: 140, note: 'Spiral pour' }, { t: 90, w: 240, note: 'Center pour finish' }] },
-      { id: 'wac-2024-1', competition: 'World AeroPress Championship', discipline: 'Immersion', medal: '🥇', place: '1st', year: 2024, city: 'Lisbon', brewer: 'George Stanica', country: 'Romania', coffee: '100g Brewed + Bypass', dripper: 'AeroPress Standard', dose: 18, water: 200, temp: '93°C', grinder: 'c40', setting: 26,
-        steps: [{ t: 0, w: 100, note: 'Pour 100g & stir' }, { t: 35, w: 100, note: 'Steep & swirl' }, { t: 60, w: 100, note: 'Gentle press (30s)' }, { t: 95, w: 200, note: 'Bypass to taste' }] },
-      { id: 'wac-2023-1', competition: 'World AeroPress Championship', discipline: 'Immersion', medal: '🥇', place: '1st', year: 2023, city: 'Melbourne', brewer: 'Tay Wiphasurat', country: 'Thailand', coffee: 'Inverted Coarse 100g + Bypass', dripper: 'AeroPress Inverted', dose: 18, water: 200, temp: '82°C', grinder: 'c40', setting: 29,
-        steps: [{ t: 0, w: 100, note: 'Pour 100g (82°C)' }, { t: 30, w: 100, note: 'Stir & cap' }, { t: 75, w: 100, note: 'Flip & press cleanly' }, { t: 110, w: 200, note: 'Bypass water' }] },
-      { id: 'wac-2022-1', competition: 'World AeroPress Championship', discipline: 'Immersion', medal: '🥇', place: '1st', year: 2022, city: 'Vancouver', brewer: 'Jibbi Little', country: 'Australia', coffee: 'Full-Immersion Championship Brew', dripper: 'AeroPress Inverted', dose: 18, water: 200, temp: '92°C', grinder: 'c40', setting: 24,
-        steps: [{ t: 0, w: 200, note: 'Pour 200g & stir' }, { t: 45, w: 200, note: 'Cap & steep' }, { t: 85, w: 200, note: 'Flip & press (30s)' }] },
+    const GRINDERS = [
+      { id: 'c40', brand: 'Comandante', name: 'C40 MK4', unit: 'clicks', minUm: 22.8, maxUm: 1080.4, anchors: [[1,22.8],[7,182.6],[10,266.3],[15,395.7],[20,540.2],[25,677.2],[30,806.5],[35,943.5],[40,1080.4]] },
+      { id: 'zp6', brand: '1Zpresso', name: 'ZP6 Special', unit: 'dial', minUm: 251.1, maxUm: 1400.0, anchors: [[0.1,251.1],[0.3,266.3],[1.7,395.7],[3.3,540.2],[4.8,677.2],[6.2,806.5],[7.7,943.5],[9.1,1080.4],[12.6,1400.0]] },
+      { id: 'k_ultra', brand: '1Zpresso', name: 'K-Ultra', unit: 'dial', minUm: 7.6, maxUm: 1400.0, anchors: [[0.1,7.6],[3.5,266.3],[5.2,395.7],[7.1,540.2],[8.9,677.2],[10.6,806.5],[12.4,943.5],[14.2,1080.4],[18.4,1400.0]] },
+      { id: 'k_max', brand: '1Zpresso', name: 'K-Max', unit: 'dial', minUm: 7.6, maxUm: 1400.0, anchors: [[0.1,7.6],[3.3,266.3],[4.9,395.7],[6.7,540.2],[8.4,677.2],[10.0,806.5],[11.7,943.5],[13.4,1080.4],[17.4,1400.0]] },
+      { id: 'ode_gen1', brand: 'Fellow', name: 'Ode (Gen 1)', unit: 'dial', minUm: 540.2, maxUm: 1384.8, anchors: [[1,540.2],[7.1,1080.4],[11,1384.8]] },
+      { id: 'ode_gen2', brand: 'Fellow', name: 'Ode (Gen 2)', unit: 'dial', minUm: 266.3, maxUm: 1148.9, anchors: [[1,266.3],[5.2,677.2],[8.2,943.5],[11,1148.9]] },
+      { id: 'encore', brand: 'Baratza', name: 'Encore', unit: 'step', minUm: 266.3, maxUm: 1194.6, anchors: [[1,266.3],[11,395.7],[15,540.2],[19,677.2],[23,806.5],[28,943.5],[40,1194.6]] },
+      { id: 'df64_gen2', brand: 'Turin', name: 'DF64 Gen 2', unit: 'dial', minUm: 150, maxUm: 1350, anchors: [[10,266.3],[20,420],[35,677.2],[55,943.5],[80,1250]] },
+      { id: 'niche_zero', brand: 'Niche', name: 'Zero', unit: 'dial', minUm: 120, maxUm: 1300, anchors: [[10,266.3],[25,540.2],[40,780],[55,1050]] },
+      { id: 'sculptor_078', brand: 'Timemore', name: 'Sculptor 078', unit: 'dial', minUm: 180, maxUm: 1350, anchors: [[2,266.3],[5,540.2],[8,806.5],[12,1150]] },
+      { id: 'lagom_p64', brand: 'Option-O', name: 'Lagom P64', unit: 'dial', minUm: 150, maxUm: 1350, anchors: [[5,266.3],[12,540.2],[20,806.5],[30,1150]] }
     ];
 
-    // =========================================================================
-    // 3. LAB TAB DATA — BEAN HISTORY (2011–2026) & EXPANDED PAIRINGS
-    // =========================================================================
-    const WINNERS_HISTORY = [
-      { era: '2025–2026', title: 'Multi-Stage Roast Blends, Hybrid Valves & Ultra-Low PPM', text: 'Nas Jaafar (2026) won Brussels with Panama Finca Nuguo Geisha (Natural Anaerobic) on a UFO V3 + Hario Switch. George Peng (2025) won Jakarta with a 1:1:1 Triple Roast Blend Geisha at 40 ppm water.', grinder: 'c40', setting: 25, dose: 15, water: 200 },
-      { era: '2022–2024', title: 'Experimental Fermentation, Pink Bourbon & Sidra', text: 'Thermal shock, nitrogen-flushed anaerobics, and rare varieties like Colombia Sidra (Carlos Medina 2023) and Finca El Paraíso Pink Bourbon (Martin Wölfl 2024) pushed sweeter, fruit-forward cups.', grinder: 'c40', setting: 26, dose: 16, water: 250 },
-      { era: '2021', title: 'The Rare Species Shock: Eugenioides', text: 'Matt Winton surprised Milan with Colombia Eugenioides—a low-caffeine relative of Arabica offering intense cereal milk sweetness and almost zero bitterness.', grinder: 'c40', setting: 29, dose: 20, water: 300 },
-      { era: '2016–2019', title: 'The Golden Era of Panama Geisha', text: 'Tetsu Kasuya (2016), Chad Wang (2017), Emi Fukahori (2018), and Du Jianing (2019) cemented Boquete Panama Geisha (Ninety Plus, La Esmeralda, Elida) as the competition benchmark.', grinder: 'c40', setting: 25, dose: 15, water: 250 },
-      { era: '2011–2015', title: 'Nordic Light & Washed East African Classics', text: 'Early World Brewers Cup titles championed clean, transparent washed Ethiopian (Yirgacheffe, Worka) and Kenyan lots brewed on V60 and Kalita Wave.', grinder: 'c40', setting: 24, dose: 17, water: 250 },
+    const RECIPES = [
+      { id: 'wbrc26-1', year: 2026, brewer: 'Nas Jaafar', country: 'Malaysia', competition: 'World Brewers Cup (Brussels)', discipline: 'Filter · Hybrid', coffee: 'Panama Finca Nuguo Geisha (Natural Anaerobic)', dripper: 'UFO V3 + Hario Switch', dose: 15, water: 200, c40: 28, temp: '92°C', stages: [[0,45,'Bloom (50g)'],[45,105,'Switch Closed Pour (125g)'],[105,165,'Open & Drawdown (200g)']] },
+      { id: 'wbrc26-2', year: 2026, brewer: 'Simon Gautherin', country: 'Australia', competition: 'World Brewers Cup (Brussels)', discipline: 'Filter', coffee: 'Panama Geisha Podium Lot', dripper: 'Conical Dripper', dose: 15, water: 210, c40: 30, temp: '94°C', stages: [[0,40,'Bloom (45g)'],[40,120,'Center Pours (210g)']] },
+      { id: 'abrc26-1', year: 2026, brewer: 'Simon Gautherin', country: 'Australia', competition: 'Australian Brewers Cup', discipline: 'Filter', coffee: 'Washed Geisha', dripper: 'V60 / Conical', dose: 15, water: 210, c40: 32, temp: '94°C', stages: [[0,40,'Bloom (50g)'],[40,130,'Pulse Pours (210g)']] },
+      { id: 'wbrc25-1', year: 2025, brewer: 'George Peng', country: 'Chinese Taipei', competition: 'World Brewers Cup (Jakarta)', discipline: 'Filter · Triple Roast', coffee: 'Forest-grown Panama Geisha', dripper: 'Solo Dripper + Melodrip', dose: 15, water: 240, c40: 26, temp: '96→80°C', stages: [[0,45,'Bloom (60g)'],[45,150,'Staged Melodrip (240g)']] },
+      { id: 'wbrc22-1', year: 2022, brewer: 'Shih Yuan Hsu (Sherry)', country: 'Australia / Chinese Taipei', competition: 'World Brewers Cup (Melbourne)', discipline: 'Filter', coffee: 'Panama Geisha', dripper: 'Timemore B75', dose: 14, water: 200, c40: 26, temp: '95→70°C', stages: [[0,40,'Bloom (40g)'],[40,135,'Dual-Temp Pour (200g)']] },
+      { id: 'hoffmann-v60', year: 2020, brewer: 'James Hoffmann', country: 'United Kingdom', competition: 'Influencer Classic', discipline: 'Filter', coffee: 'Light–Medium Washed', dripper: 'Hario V60', dose: 15, water: 250, c40: 24, temp: '100°C', stages: [[0,45,'Bloom (60g)'],[45,105,'60% Pour (150g)'],[105,150,'100% Pour (250g)']] },
+      { id: 'kasuya-46', year: 2016, brewer: 'Tetsu Kasuya', country: 'Japan', competition: 'World Brewers Cup', discipline: 'Filter · 4:6 Method', coffee: 'Washed Ethiopian', dripper: 'Hario V60', dose: 20, water: 300, c40: 34, temp: '93°C', stages: [[0,45,'Balance Pour (120g)'],[45,135,'Strength Pours (300g)']] },
+      { id: 'wac-classic', year: 2023, brewer: 'World AeroPress Finals', country: 'Global', competition: 'World AeroPress Championship', discipline: 'Immersion / Pressure', coffee: 'Washed Colombia', dripper: 'AeroPress', dose: 17, water: 255, c40: 22, temp: '88°C', stages: [[0,60,'Steep & Swirl'],[60,95,'Slow Press']] },
+      { id: 'origami-cup', year: 2024, brewer: 'Origami Cup Feature', country: 'Japan', competition: 'Origami Cup', discipline: 'Conical / Hybrid', coffee: 'Pink Bourbon', dripper: 'Origami', dose: 15, water: 240, c40: 25, temp: '93°C', stages: [[0,40,'Bloom (45g)'],[40,145,'Spiral Pours (240g)']] },
+      { id: 'nat-canada', year: 2024, brewer: 'Canadian Brewers Cup Finalist', country: 'Canada', competition: 'Canadian Brewers Cup', discipline: 'Filter', coffee: 'Washed Kenya SL28', dripper: 'Orea V3', dose: 15, water: 240, c40: 25, temp: '95°C', stages: [[0,40,'Bloom (50g)'],[40,140,'Pulse Pours (240g)']] },
+      { id: 'nat-usa', year: 2024, brewer: 'US Brewers Cup Finalist', country: 'USA', competition: 'US Brewers Cup', discipline: 'Filter', coffee: 'Gesha', dripper: 'Hario Switch', dose: 15, water: 225, c40: 27, temp: '93°C', stages: [[0,45,'Bloom + Steep'],[45,135,'Release & Pour']] },
+      { id: 'nat-colombia', year: 2024, brewer: 'Colombia Brewers Cup Finalist', country: 'Colombia', competition: 'Colombia Brewers Cup', discipline: 'Filter', coffee: 'Chiroso', dripper: 'V60', dose: 15, water: 240, c40: 24, temp: '94°C', stages: [[0,40,'Bloom'],[40,140,'Pours']] },
+      { id: 'nat-vietnam', year: 2024, brewer: 'Vietnam Brewers Cup Finalist', country: 'Vietnam', competition: 'Vietnam Brewers Cup', discipline: 'Filter', coffee: 'Honey Process', dripper: 'Kalita Wave', dose: 16, water: 250, c40: 28, temp: '91°C', stages: [[0,45,'Bloom'],[45,150,'Pours']] },
+      { id: 'nat-france', year: 2024, brewer: 'France Brewers Cup Finalist', country: 'France', competition: 'France Brewers Cup', discipline: 'Filter', coffee: 'Washed Ethiopia', dripper: 'V60', dose: 15, water: 245, c40: 25, temp: '95°C', stages: [[0,45,'Bloom'],[45,145,'Pours']] }
     ];
 
-    const PAIRINGS = [
-      { bean: 'Washed Ethiopian', brewer: 'Hario V60 / Fast Conical', temp: '94–96°C', ratio: '1:16', c40: 22, dose: 16, water: 256 },
-      { bean: 'Ultra-Light Panama Geisha', brewer: 'Origami / Solo Dripper', temp: '93–96°C', ratio: '1:16.7', c40: 24, dose: 15, water: 250 },
-      { bean: 'Anaerobic / Co-ferment', brewer: 'Hario Switch (Hybrid)', temp: '86–90°C', ratio: '1:15', c40: 26, dose: 16, water: 240 },
-      { bean: 'Natural Brazil / Colombia', brewer: 'Kalita Wave 185', temp: '90–93°C', ratio: '1:15.5', c40: 27, dose: 18, water: 280 },
-      { bean: 'High-Clarity Light Roast', brewer: 'Orea V4 (Fast Flat)', temp: '93°C', ratio: '1:16', c40: 25, dose: 15, water: 240 },
-      { bean: 'Sweet Immersion Everyday', brewer: 'AeroPress Standard', temp: '90–94°C', ratio: '1:15', c40: 23, dose: 18, water: 270 },
-      { bean: 'Large Clean Batch', brewer: 'Chemex (Bonded Paper)', temp: '94°C', ratio: '1:16.5', c40: 30, dose: 30, water: 495 },
-      { bean: 'Zero-Bypass Experimental', brewer: 'NextLevel Pulsar', temp: '92°C', ratio: '1:16', c40: 28, dose: 15, water: 240 },
-      { bean: 'Maximum Extraction (24%+ EY)', brewer: 'Tricolate No-Bypass', temp: '96–99°C', ratio: '1:18', c40: 19, dose: 15, water: 270 },
-    ];
+    const state = {
+      src: 'c40',
+      dst: 'zp6',
+      c40Value: 25,
+      strict: JSON.parse(localStorage.getItem(STORAGE_KEYS.strict) ?? 'true'),
+      pins: JSON.parse(localStorage.getItem(STORAGE_KEYS.pins) ?? '["c40","zp6","k_ultra","ode_gen2","encore"]'),
+      bounds: JSON.parse(localStorage.getItem(STORAGE_KEYS.bounds) ?? '{}'),
+      customRecipes: JSON.parse(localStorage.getItem(STORAGE_KEYS.customRecipes) ?? '[]'),
+      labTab: 'winners'
+    };
 
-    const PIN_STORAGE_KEY = 'grind_converter_pinned_v1';
-    const REC_STORAGE_KEY = 'grind_converter_custom_recipes_v1';
-    const DEFAULT_PINS = ['c40', 'zp6_dial', 'k_ultra', 'fellow_ode_gen2'];
+    const getGrinder = (id) => GRINDERS.find(g => g.id === id) || GRINDERS[0];
+    const getBounds = (id) => {
+      const g = getGrinder(id);
+      const ov = state.bounds[id] || {};
+      return { minUm: ov.minUm ?? g.minUm, maxUm: ov.maxUm ?? g.maxUm };
+    };
 
-    let currentC40 = 25;
-    let dose = 15;
-    let currentRatio = 16;
-    let pinned = loadJSON(PIN_STORAGE_KEY, DEFAULT_PINS);
-    let customRecipes = loadJSON(REC_STORAGE_KEY, []);
-
-    let timerId = null, timerSec = 0, timerBeep = true, lastStageIdx = -1, activeSteps = [];
-
-    function loadJSON(key, fb) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fb; } catch { return fb; } }
-    function saveJSON(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch {} }
-
-    function lerp(x, xs, ys) {
-      if (x <= xs[0]) return ys[0];
-      if (x >= xs[xs.length - 1]) return ys[ys.length - 1];
-      for (let i = 0; i < xs.length - 1; i++) {
-        if (x >= xs[i] && x <= xs[i + 1]) {
-          return ys[i] + ((x - xs[i]) / (xs[i + 1] - xs[i])) * (ys[i + 1] - ys[i]);
-        }
+    function interp(anchors, x, xi, yi) {
+      if (x <= anchors[0][xi]) return anchors[0][yi];
+      if (x >= anchors[anchors.length - 1][xi]) return anchors[anchors.length - 1][yi];
+      for (let i = 0; i < anchors.length - 1; i++) {
+        const x0 = anchors[i][xi], y0 = anchors[i][yi];
+        const x1 = anchors[i + 1][xi], y1 = anchors[i + 1][yi];
+        if (x >= x0 && x <= x1) return y0 + ((x - x0) / (x1 - x0 || 1)) * (y1 - y0);
       }
-      return ys[ys.length - 1];
+      return anchors[anchors.length - 1][yi];
     }
 
-    function getXs(key) { return GRINDERS[key].c40 || REF_C40; }
-    function c40FromVal(key, val) { return lerp(val, GRINDERS[key].curve, getXs(key)); }
-    function valFromC40(key, c40) { return lerp(c40, getXs(key), GRINDERS[key].curve); }
-    function fmtVal(key, val) { const g = GRINDERS[key]; return g.dec === 0 ? Math.round(val).toString() : Number(val).toFixed(g.dec); }
-    function formatRatio(r) { return `1:${Math.abs(r - Math.round(r)) < 0.05 ? Math.round(r) : r.toFixed(1)}`; }
-    function approxMicrons(c40) { return Math.round(lerp(c40, REF_C40, REF_MICRONS)); }
-
-    function populateGrinderSelect(el, selectedKey) {
-      const groups = {};
-      Object.entries(GRINDERS).forEach(([k, g]) => { (groups[g.brand] ||= []).push([k, g]); });
-      el.innerHTML = Object.entries(groups).map(([brand, items]) =>
-        `<optgroup label="${brand}">` +
-        items.map(([k, g]) => `<option value="${k}" ${k === selectedKey ? 'selected' : ''}>${g.brand} ${g.name}</option>`).join('') +
-        `</optgroup>`
-      ).join('');
+    function c40ToUm(c40) {
+      return interp(GRINDERS[0].anchors, c40, 0, 1);
     }
 
-    function syncSliderBounds(key) {
-      const g = GRINDERS[key];
-      const min = g.curve[0], max = g.curve[g.curve.length - 1];
-      const slider = document.getElementById('source-slider');
-      slider.min = min; slider.max = max; slider.step = g.step;
-      document.getElementById('source-val').step = g.step;
-      document.getElementById('slider-min').textContent = fmtVal(key, min);
-      document.getElementById('slider-mid').textContent = fmtVal(key, (min + max) / 2);
-      document.getElementById('slider-max').textContent = fmtVal(key, max);
+    function convertFromC40(c40Value, dstId) {
+      const dst = getGrinder(dstId);
+      const bounds = getBounds(dstId);
+      const targetUm = c40ToUm(c40Value);
+      let status = null;
+      if (targetUm < bounds.minUm) status = 'low';
+      else if (targetUm > bounds.maxUm) status = 'high';
+
+      const clampedUm = Math.min(bounds.maxUm, Math.max(bounds.minUm, targetUm));
+      const setting = Number(interp(dst.anchors, clampedUm, 1, 0).toFixed(1));
+      return {
+        targetUm: Number(targetUm.toFixed(1)),
+        bounds,
+        status,
+        outOfRange: status !== null,
+        value: state.strict && status !== null ? null : setting,
+        estimate: setting
+      };
     }
 
-    function onGrinderChange() {
-      const src = document.getElementById('source-grinder').value;
-      syncSliderBounds(src);
-      const val = valFromC40(src, currentC40);
-      document.getElementById('source-val').value = fmtVal(src, val);
-      document.getElementById('source-slider').value = val;
-      renderConversion();
-    }
-    function onNumberInput() {
-      const src = document.getElementById('source-grinder').value;
-      const raw = parseFloat(document.getElementById('source-val').value);
-      if (isNaN(raw)) return;
-      currentC40 = c40FromVal(src, raw);
-      document.getElementById('source-slider').value = raw;
-      renderConversion();
-    }
-    function onSliderInput() {
-      const src = document.getElementById('source-grinder').value;
-      const raw = parseFloat(document.getElementById('source-slider').value);
-      currentC40 = c40FromVal(src, raw);
-      document.getElementById('source-val').value = fmtVal(src, raw);
-      renderConversion();
-    }
-    function swapGrinders() {
-      const s = document.getElementById('source-grinder');
-      const t = document.getElementById('target-grinder');
-      [s.value, t.value] = [t.value, s.value];
-      onGrinderChange();
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
     }
 
-    function renderConversion() {
-      const src = document.getElementById('source-grinder').value;
-      const tgt = document.getElementById('target-grinder').value;
-      const gSrc = GRINDERS[src], gTgt = GRINDERS[tgt];
-      const tgtVal = valFromC40(tgt, currentC40);
-      const microns = approxMicrons(currentC40);
+    function populateSelects() {
+      const brands = [...new Set(GRINDERS.map(g => g.brand))];
+      const html = brands.map(b => `<optgroup label="${b}">${GRINDERS.filter(g => g.brand === b).map(g => `<option value="${g.id}">${g.brand} ${g.name}</option>`).join('')}</optgroup>`).join('');
+      srcSelect.innerHTML = html;
+      dstSelect.innerHTML = html;
+      srcSelect.value = state.src;
+      dstSelect.value = state.dst;
+    }
 
-      document.getElementById('source-unit').textContent = `(${gSrc.unit})`;
-      document.getElementById('target-unit').textContent = `(${gTgt.unit})`;
-      document.getElementById('target-val').textContent = fmtVal(tgt, tgtVal);
-      document.getElementById('target-sub').textContent = `C40 ~${Math.round(currentC40)} clicks • ~${microns} µm`;
+    function renderConvert() {
+      const src = getGrinder(state.src);
+      const dst = getGrinder(state.dst);
+      const srcBounds = getBounds(state.src);
+      const res = convertFromC40(state.c40Value, state.dst);
 
-      const rawSrc = parseFloat(document.getElementById('source-val').value) || 0;
-      const warn = document.getElementById('range-warning');
-      const min = gSrc.curve[0], max = gSrc.curve[gSrc.curve.length - 1];
-      if (rawSrc < min || rawSrc > max) {
+      srcInput.value = state.c40Value;
+      srcSlider.value = state.c40Value;
+
+      const badge = document.getElementById('dstBadge');
+      const warn = document.getElementById('rangeWarning');
+
+      if (res.outOfRange) {
+        dstValue.textContent = res.value === null ? (res.status === 'low' ? 'Too Fine' : 'Too Coarse') : `${res.value} ${dst.unit}`;
+        dstValue.className = 'text-2xl font-bold tabular-nums text-rose-400';
+        badge.textContent = res.status === 'low' ? 'Out of Range ↙' : 'Out of Range ↗';
+        badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40';
+        badge.classList.remove('hidden');
+        warn.className = 'rounded-xl px-4 py-3 text-xs border bg-rose-500/10 border-rose-500/30 text-rose-200';
+        warn.textContent = `${dst.brand} ${dst.name} cannot honestly hit ${res.targetUm} µm (chart range ${res.bounds.minUm}–${res.bounds.maxUm} µm). ${state.strict ? 'Strict Honest Mode hides the clamped reading.' : `Showing clamped estimate ${res.estimate} ${dst.unit}.`}`;
         warn.classList.remove('hidden');
-        document.getElementById('range-warning-text').textContent = `${gSrc.brand} ${gSrc.name} calibrated range: ${fmtVal(src, min)}–${fmtVal(src, max)} ${gSrc.unit}.`;
-      } else { warn.classList.add('hidden'); }
-
-      document.getElementById('ruler-micron-label').textContent = `~${microns} µm`;
-      const pct = Math.max(4, Math.min(96, ((microns - 250) / (1200 - 250)) * 100));
-      document.getElementById('ruler-dot').style.left = `${pct}%`;
-
-      renderPinnedTable(src, tgt);
-    }
-
-    function nudgeTaste(delta, type) {
-      currentC40 = Math.max(10, Math.min(40, currentC40 + delta));
-      const src = document.getElementById('source-grinder').value;
-      const val = valFromC40(src, currentC40);
-      document.getElementById('source-val').value = fmtVal(src, val);
-      document.getElementById('source-slider').value = val;
-      renderConversion();
-      const st = document.getElementById('compass-status'), rs = document.getElementById('compass-reason');
-      rs.classList.remove('hidden');
-      if (type === 'sour') {
-        st.textContent = 'Nudged finer (-2 C40 eq.)'; st.className = 'text-[11px] font-semibold text-sky-400';
-        rs.textContent = 'Sour, hollow, or fast brews indicate under-extraction. Grinding finer boosts surface area and slows drawdown.';
       } else {
-        st.textContent = 'Nudged coarser (+2 C40 eq.)'; st.className = 'text-[11px] font-semibold text-orange-400';
-        rs.textContent = 'Bitter, astringent, or slow brews indicate over-extraction. Grinding coarser speeds flow and cleans up the finish.';
+        dstValue.textContent = `${res.value} ${dst.unit}`;
+        dstValue.className = 'text-2xl font-bold tabular-nums text-amber-400';
+        badge.classList.add('hidden');
+        warn.classList.add('hidden');
       }
+
+      if (res.targetUm < srcBounds.minUm || res.targetUm > srcBounds.maxUm) {
+        warn.className = 'rounded-xl px-4 py-3 text-xs border bg-amber-500/10 border-amber-500/30 text-amber-200';
+        warn.textContent = `Source ${src.name} chart range is ${srcBounds.minUm}–${srcBounds.maxUm} µm (current ~${res.targetUm} µm).`;
+        warn.classList.remove('hidden');
+      }
+
+      dstMeta.textContent = `~${res.targetUm} µm · Chart range ${res.bounds.minUm}–${res.bounds.maxUm} µm`;
+      micronLabel.textContent = `${res.targetUm} µm`;
+      micronMarker.style.left = `${Math.min(96, Math.max(2, (res.targetUm / 1400) * 100))}%`;
+
+      toggleStrictBtn.textContent = `Strict Honest Mode: ${state.strict ? 'ON' : 'OFF'}`;
+      renderPinned();
     }
 
-    function stepDose(delta) { dose = Math.max(12, Math.min(30, dose + delta)); updateDoseDisplay(); }
-    function updateDoseDisplay() {
-      const water = Math.round(dose * currentRatio);
-      const rStr = formatRatio(currentRatio);
-      document.getElementById('dose-g').textContent = dose;
-      document.getElementById('water-g').textContent = water;
-      document.getElementById('ratio-badge').textContent = rStr;
-      const n = document.getElementById('dose-nudge');
-      if (dose <= 13) n.textContent = `${rStr} ratio • Small dose: try -1 click finer`;
-      else if (dose >= 24) n.textContent = `${rStr} ratio • Large dose: try +2 clicks coarser`;
-      else if (dose >= 19) n.textContent = `${rStr} ratio • Deeper bed: try +1 click coarser`;
-      else n.textContent = `${rStr} ratio • Standard bed depth`;
-    }
-    function toggleDrawer() {
-      const open = document.getElementById('dialin-drawer').classList.toggle('open');
-      document.getElementById('drawer-chevron').classList.toggle('rotate-180', open);
-      document.getElementById('drawer-toggle').setAttribute('aria-expanded', open);
-    }
-
-    function renderPinnedTable(src, tgt) {
-      const keys = Array.from(new Set([src, tgt, ...pinned])).filter(k => GRINDERS[k]);
-      document.getElementById('pinned-list').innerHTML = keys.map(k => {
-        const g = GRINDERS[k];
-        const badge = k === src ? `<span class="ml-2 text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/10 text-gray-300">SRC</span>`
-          : k === tgt ? `<span class="ml-2 text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">TGT</span>` : '';
-        return `<div class="flex items-center justify-between px-5 py-3 text-sm">
-          <span class="text-gray-200 font-medium">${g.brand} ${g.name}${badge}</span>
-          <span class="font-bold tabular-nums ${k === tgt ? 'text-amber-400' : 'text-white'}">${fmtVal(k, valFromC40(k, currentC40))} <span class="text-[11px] font-normal text-gray-500">${g.unit}</span></span>
-        </div>`;
+    function renderPinned() {
+      const ids = [...new Set([...state.pins, state.src, state.dst])];
+      pinnedBody.innerHTML = ids.map(id => {
+        const g = getGrinder(id);
+        const r = convertFromC40(state.c40Value, id);
+        const eqText = r.value === null
+          ? (r.status === 'low' ? 'Too Fine' : 'Too Coarse')
+          : `${r.value} ${g.unit}`;
+        const statusPill = r.status === 'low'
+          ? '<span class="text-xs px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300">Too Fine ↙</span>'
+          : r.status === 'high'
+            ? '<span class="text-xs px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300">Too Coarse ↗</span>'
+            : '<span class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300">In Range</span>';
+        return `<tr>
+          <td class="py-2.5 pr-4 font-medium">${g.brand} ${g.name}</td>
+          <td class="py-2.5 pr-4 font-mono ${r.value === null ? 'text-rose-300' : 'text-amber-300'}">${eqText}</td>
+          <td class="py-2.5 pr-4 text-xs text-slate-400">${r.bounds.minUm}–${r.bounds.maxUm} µm</td>
+          <td class="py-2.5">${statusPill}</td>
+        </tr>`;
       }).join('');
-    }
-    function openPinsModal() {
-      document.getElementById('pins-checkboxes').innerHTML = Object.entries(GRINDERS).map(([k, g]) => `
-        <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-base border border-white/5 cursor-pointer hover:border-amber-500/40">
-          <input type="checkbox" ${pinned.includes(k) ? 'checked' : ''} onchange="togglePin('${k}')" class="accent-amber-500 w-4 h-4 rounded" />
-          <span class="text-gray-200 font-medium">${g.brand} ${g.name}</span>
-        </label>`).join('');
-      const m = document.getElementById('pins-modal'); m.classList.remove('hidden'); m.classList.add('flex');
-    }
-    function closePinsModal() { const m = document.getElementById('pins-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-    function togglePin(k) { pinned = pinned.includes(k) ? pinned.filter(x => x !== k) : [...pinned, k]; saveJSON(PIN_STORAGE_KEY, pinned); renderConversion(); }
-    function resetDefaultPins() { pinned = [...DEFAULT_PINS]; saveJSON(PIN_STORAGE_KEY, pinned); openPinsModal(); renderConversion(); }
-
-    function getAllRecipes() { return [...BASE_RECIPES, ...customRecipes]; }
-    function populateRecipeFilters() {
-      const drippers = [...new Set(getAllRecipes().map(r => r.dripper))].sort();
-      const countries = [...new Set(getAllRecipes().map(r => r.country).filter(Boolean))].sort();
-      document.getElementById('filter-dripper').innerHTML = `<option value="all">All Drippers</option>` + drippers.map(d => `<option value="${d}">${d}</option>`).join('');
-      document.getElementById('filter-country').innerHTML = `<option value="all">All Countries</option>` + countries.map(c => `<option value="${c}">${c}</option>`).join('');
     }
 
     function renderRecipes() {
-      const q = document.getElementById('recipe-search').value.trim().toLowerCase();
-      const drip = document.getElementById('filter-dripper').value;
-      const country = document.getElementById('filter-country').value;
-      const sort = document.getElementById('sort-recipes').value;
+      const all = [...state.customRecipes, ...RECIPES];
+      const q = recipeSearch.value.trim().toLowerCase();
+      const c = countryFilter.value;
+      const d = dripperFilter.value;
 
-      let list = getAllRecipes().filter(r => {
-        if (drip !== 'all' && r.dripper !== drip) return false;
-        if (country !== 'all' && r.country !== country) return false;
-        if (q && !`${r.brewer} ${r.coffee} ${r.dripper} ${r.city || ''} ${r.country || ''} ${r.competition || ''} ${r.discipline || ''}`.toLowerCase().includes(q)) return false;
-        return true;
-      });
-      list.sort((a, b) => {
-        if (sort === 'year-desc') return (b.year || 2026) - (a.year || 2026);
-        if (sort === 'year-asc') return (a.year || 2026) - (b.year || 2026);
-        if (sort === 'ratio-asc') return (a.water / a.dose) - (b.water / b.dose);
-        return a.brewer.localeCompare(b.brewer);
-      });
-      document.getElementById('recipe-count').textContent = `${list.length} recipe${list.length === 1 ? '' : 's'}`;
-      document.getElementById('recipes-grid').innerHTML = list.map(r => {
-        const g = GRINDERS[r.grinder] || GRINDERS.c40;
-        const c40Eq = c40FromVal(r.grinder in GRINDERS ? r.grinder : 'c40', r.setting).toFixed(1);
-        const ratioStr = formatRatio(r.water / r.dose);
-        return `<article class="rounded-3xl bg-card border border-white/5 p-5 flex flex-col justify-between gap-4 hover:border-white/10 transition-colors">
-          <div class="space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300">${r.medal || '★'} ${r.competition || 'Custom'} &bull; ${r.discipline || 'Custom'}</span>
-              ${r.country ? `<span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-base border border-white/10 text-gray-300">${r.country}</span>` : ''}
-            </div>
-            <div class="text-[11px] text-gray-500 font-medium">${r.place ? r.place + ' Place • ' : ''}${r.year || 'Custom'}${r.city ? ' • ' + r.city : ''}</div>
-            <div><h3 class="text-base font-bold text-white leading-snug">${r.brewer}</h3><p class="text-xs text-gray-400 mt-0.5">${r.coffee}</p></div>
-            <div class="flex flex-wrap gap-1.5 pt-1 text-[11px]">
-              <span class="px-2.5 py-1 rounded-lg bg-base border border-white/5 text-gray-300">${r.dripper}</span>
-              <span class="px-2.5 py-1 rounded-lg bg-base border border-white/5 text-gray-300">${g.name}: ${r.setting} (C40 ~${c40Eq})</span>
-              <span class="px-2.5 py-1 rounded-lg bg-base border border-white/5 text-gray-300">${r.temp}</span>
-              <span class="px-2.5 py-1 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-300 font-semibold">${r.dose}g / ${r.water}g (${ratioStr})</span>
+      const filtered = all.filter(r =>
+        (!q || `${r.brewer} ${r.coffee} ${r.competition} ${r.country}`.toLowerCase().includes(q)) &&
+        (!c || r.country === c) &&
+        (!d || r.dripper === d)
+      );
+
+      recipesGrid.innerHTML = filtered.map(r => {
+        const ratio = (r.water / r.dose).toFixed(1);
+        return `<article class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-xs text-amber-300 font-semibold">${r.year} · ${r.competition} · ${r.discipline}</div>
+              <h3 class="font-bold text-base">${r.brewer} <span class="text-xs font-normal text-slate-400">(${r.country})</span></h3>
             </div>
           </div>
-          <div class="flex items-center gap-2 pt-3 border-t border-white/5">
-            <button onclick="loadBrewPreset('${r.grinder}', ${r.setting}, ${r.dose}, ${r.water}, '${r.brewer.replace(/'/g, "\\'")}')" class="flex-1 py-2.5 rounded-xl bg-base hover:bg-elevated border border-white/10 text-xs font-semibold text-gray-200 transition-colors">Load in Converter →</button>
-            <button onclick="openTimerById('${r.id}')" class="px-4 py-2.5 rounded-xl amber-bg text-[#0b0c10] text-xs font-bold shadow-md hover:opacity-95 transition-opacity">Brew This</button>
+          <p class="text-sm text-slate-300">${r.coffee}</p>
+          <div class="flex flex-wrap gap-2 text-xs text-slate-400">
+            <span class="px-2 py-1 rounded bg-white/5">${r.dripper}</span>
+            <span class="px-2 py-1 rounded bg-white/5">${r.dose}g → ${r.water}g (1:${ratio})</span>
+            <span class="px-2 py-1 rounded bg-white/5">${r.temp}</span>
+          </div>
+          <div class="flex gap-2 pt-1">
+            <button onclick="loadRecipe('${r.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold amber-grad text-slate-950">Load in Converter →</button>
+            <button onclick="openTimer('${r.id}')" class="px-3 py-1.5 rounded-lg text-xs bg-white/10 hover:bg-white/15">Brew This</button>
           </div>
         </article>`;
       }).join('');
     }
 
-    function renderLab() {
-      document.getElementById('lab-winners').innerHTML = WINNERS_HISTORY.map(w => `
-        <div class="rounded-3xl bg-card border border-white/5 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="space-y-1.5">
-            <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-500/15 text-amber-300 border border-amber-500/25">${w.era}</span>
-            <h3 class="text-base font-bold text-white">${w.title}</h3>
-            <p class="text-xs text-gray-400 leading-relaxed">${w.text}</p>
-          </div>
-          <button onclick="loadBrewPreset('${w.grinder}', ${w.setting}, ${w.dose}, ${w.water}, '${w.era} Reference')" class="shrink-0 px-4 py-2.5 rounded-xl bg-base hover:bg-elevated border border-white/10 text-xs font-bold text-amber-400">Load Brew →</button>
-        </div>`).join('');
-
-      document.getElementById('lab-pairings').innerHTML = PAIRINGS.map(p => `
-        <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="space-y-0.5">
-            <h3 class="text-sm font-bold text-white">${p.bean}</h3>
-            <p class="text-xs text-gray-400">${p.brewer} &bull; ${p.temp} &bull; ${p.dose}g / ${p.water}g (${p.ratio})</p>
-          </div>
-          <button onclick="loadBrewPreset('c40', ${p.c40}, ${p.dose}, ${p.water}, 'Pairing: ${p.bean}')" class="shrink-0 px-3.5 py-2 rounded-xl bg-base hover:bg-elevated border border-white/10 text-xs font-bold text-amber-400">Load Preset →</button>
-        </div>`).join('');
-    }
-
-    function openAddRecipeModal() { const m = document.getElementById('add-recipe-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
-    function closeAddRecipeModal() { const m = document.getElementById('add-recipe-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-    function saveCustomRecipe(e) {
-      e.preventDefault();
-      const d = parseFloat(document.getElementById('rec-dose').value) || 15;
-      const w = parseFloat(document.getElementById('rec-water').value) || 240;
-      const rec = {
-        id: 'custom-' + Date.now(), competition: 'Custom', discipline: 'Custom', medal: '★', year: new Date().getFullYear(),
-        brewer: document.getElementById('rec-brewer').value.trim(), coffee: document.getElementById('rec-coffee').value.trim(),
-        dripper: document.getElementById('rec-dripper').value.trim(), temp: document.getElementById('rec-temp').value.trim() || '93°C',
-        grinder: document.getElementById('rec-grinder').value, setting: parseFloat(document.getElementById('rec-setting').value) || 25,
-        dose: d, water: w, steps: [{ t: 0, w: Math.round(d * 3), note: 'Bloom' }, { t: 45, w: Math.round(w * 0.6), note: '1st pour' }, { t: 90, w: w, note: 'Final pour' }]
-      };
-      customRecipes.unshift(rec); saveJSON(REC_STORAGE_KEY, customRecipes);
-      closeAddRecipeModal(); e.target.reset(); populateRecipeFilters(); renderRecipes(); showToast(`Saved custom recipe: ${rec.brewer}`);
-    }
-
-    function loadBrewPreset(gKey, settingVal, newDose, newWater, label) {
-      const k = GRINDERS[gKey] ? gKey : 'c40';
-      document.getElementById('source-grinder').value = k;
-      syncSliderBounds(k);
-      currentC40 = c40FromVal(k, settingVal);
-      document.getElementById('source-val').value = fmtVal(k, settingVal);
-      document.getElementById('source-slider').value = settingVal;
-      dose = newDose; currentRatio = newWater / newDose;
-      updateDoseDisplay(); renderConversion();
-      showToast(`Loaded ${label} — ${newDose}g / ${newWater}g (${formatRatio(currentRatio)})`);
+    window.loadRecipe = (id) => {
+      const r = [...state.customRecipes, ...RECIPES].find(x => x.id === id);
+      if (!r) return;
+      state.c40Value = r.c40;
+      doseInput.value = r.dose;
+      waterInput.value = r.water;
+      updateRatio();
       switchTab('convert');
+      renderConvert();
+      showToast(`Loaded ${r.brewer} (${r.dose}g → ${r.water}g)`);
+    };
+
+    function updateRatio() {
+      const d = parseFloat(doseInput.value) || 15;
+      const w = parseFloat(waterInput.value) || 240;
+      ratioReadout.textContent = `1:${(w / d).toFixed(1)}`;
     }
-    function showToast(msg) { document.getElementById('toast-text').textContent = msg; document.getElementById('toast').classList.remove('hidden'); }
-    function hideToast() { document.getElementById('toast').classList.add('hidden'); }
+
+    function renderLab() {
+      document.querySelectorAll('.lab-sub').forEach(b => {
+        const active = b.dataset.lab === state.labTab;
+        b.className = `lab-sub px-4 py-2 rounded-xl text-sm font-medium ${active ? 'bg-amber-500 text-slate-950' : 'bg-slate-900 text-slate-300 border border-white/10'}`;
+      });
+      if (state.labTab === 'winners') {
+        labContent.innerHTML = `
+          <div class="glass-card rounded-2xl p-5 space-y-2">
+            <h3 class="font-bold">Competition Bean History (2011–2026)</h3>
+            <p class="text-sm text-slate-300">Early podiums favored clean washed Ethiopians and Colombians; by the late 2010s and 2020s, Panama Geisha, Sudan Rume, thermal-shock/anaerobic lots, and multi-stage roast blends dominated—culminating in 2025 (Jakarta) and 2026 (Brussels) hybrid percolation/immersion profiles.</p>
+          </div>`;
+      } else if (state.labTab === 'pairings') {
+        labContent.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="glass-card rounded-2xl p-5"><div class="font-semibold text-amber-300">Washed Light Roasts</div><p class="text-sm text-slate-300 mt-1">V60, Origami, or Solo dripper · 94–96°C · 1:16–1:16.7</p></div>
+            <div class="glass-card rounded-2xl p-5"><div class="font-semibold text-amber-300">Anaerobic / Co-Ferments</div><p class="text-sm text-slate-300 mt-1">Hario Switch or Pulsar · 86–90°C · 1:15 to curb boozy astringency</p></div>
+          </div>`;
+      } else {
+        labContent.innerHTML = `
+          <div class="glass-card rounded-2xl p-5 space-y-2">
+            <h3 class="font-bold">Water, Minerals &amp; PPM</h3>
+            <p class="text-sm text-slate-300">Low-alkalinity competition water (35–80 PPM GH, 15–30 KH) preserves floral aromatics; SCA-style daily water (70–150 PPM) adds body. Harder water extracts faster—nudge slightly coarser if cups turn chalky.</p>
+          </div>`;
+      }
+    }
 
     function switchTab(tab) {
-      ['convert', 'recipes', 'lab'].forEach(id => document.getElementById(`tab-${id}`).classList.toggle('hidden', id !== tab));
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        const active = btn.dataset.nav === tab;
-        const desktop = !!btn.closest('header');
-        btn.className = desktop
-          ? (active ? 'nav-btn px-4 py-1.5 rounded-lg text-xs font-semibold transition-all amber-bg text-[#0b0c10]' : 'nav-btn px-4 py-1.5 rounded-lg text-xs font-semibold transition-all text-gray-400 hover:text-gray-200')
-          : (active ? 'nav-btn py-2 rounded-xl text-xs font-semibold amber-bg text-[#0b0c10] transition-all' : 'nav-btn py-2 rounded-xl text-xs font-semibold text-gray-400 transition-all');
+      ['convert', 'recipes', 'lab'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
       });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-    function switchLab(view) {
-      ['winners', 'pairings', 'water'].forEach(v => document.getElementById(`lab-${v}`).classList.toggle('hidden', v !== view));
-      document.querySelectorAll('.lab-btn').forEach(btn => {
-        btn.className = btn.dataset.lab === view
-          ? 'lab-btn px-4 py-1.5 rounded-full text-xs font-semibold amber-bg text-[#0b0c10] transition-all'
-          : 'lab-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-card border border-white/10 text-gray-300 hover:text-white transition-all';
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const active = b.dataset.tab === tab;
+        b.className = `tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium ${active ? 'bg-amber-500 text-slate-950' : 'text-slate-300 hover:text-white'}`;
       });
     }
 
-    // Pour Timer + Web Audio Beep
-    function playBeep() {
-      if (!timerBeep) return;
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const o = ctx.createOscillator(), g = ctx.createGain();
-        o.type = 'sine'; o.frequency.value = 660; g.gain.value = 0.08;
-        o.connect(g); g.connect(ctx.destination); o.start();
-        setTimeout(() => { o.stop(); ctx.close(); }, 180);
-      } catch {}
-    }
-    function toggleBeep() {
-      timerBeep = !timerBeep;
-      const b = document.getElementById('beep-toggle');
-      b.textContent = timerBeep ? 'Beep: ON' : 'Beep: OFF';
-      b.className = timerBeep ? 'px-2.5 py-1 rounded-lg bg-base border border-white/10 text-[10px] font-semibold text-amber-400' : 'px-2.5 py-1 rounded-lg bg-base border border-white/10 text-[10px] font-semibold text-gray-500';
-    }
-    function openTimerById(id) {
-      const r = getAllRecipes().find(x => x.id === id);
-      if (!r) return;
-      activeSteps = r.steps && r.steps.length ? r.steps : [{ t: 0, w: Math.round(r.dose * 3), note: 'Bloom' }, { t: 45, w: Math.round(r.water * 0.6), note: '1st pour' }, { t: 90, w: r.water, note: 'Final pour' }];
-      document.getElementById('timer-title').textContent = `${r.brewer} • ${r.dose}g / ${r.water}g`;
-      resetTimer();
-      const m = document.getElementById('timer-modal'); m.classList.remove('hidden'); m.classList.add('flex');
-    }
-    function closeTimer() { clearInterval(timerId); timerId = null; const m = document.getElementById('timer-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-    function fmtSec(s) { return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; }
-    function renderTimer() {
-      document.getElementById('timer-clock').textContent = fmtSec(timerSec);
-      let idx = 0; for (let i = 0; i < activeSteps.length; i++) if (timerSec >= activeSteps[i].t) idx = i;
-      if (timerSec > 0 && idx !== lastStageIdx) { playBeep(); lastStageIdx = idx; }
-      const cur = activeSteps[idx];
-      document.getElementById('timer-stage').textContent = cur.note;
-      document.getElementById('timer-target').textContent = `Target: ${cur.w}g`;
-      document.getElementById('timer-steps-list').innerHTML = activeSteps.map((st, i) => `
-        <div class="flex justify-between px-4 py-2.5 ${i === idx ? 'text-amber-300 bg-amber-500/10 font-semibold' : 'text-gray-400'}">
-          <span>${fmtSec(st.t)} — ${st.note}</span><span class="tabular-nums">${st.w}g</span>
-        </div>`).join('');
-    }
-    function toggleTimer() {
-      const btn = document.getElementById('timer-btn');
-      if (timerId) { clearInterval(timerId); timerId = null; btn.textContent = 'Resume'; }
-      else { btn.textContent = 'Pause'; timerId = setInterval(() => { timerSec++; renderTimer(); }, 1000); }
-    }
-    function resetTimer() { clearInterval(timerId); timerId = null; timerSec = 0; lastStageIdx = -1; document.getElementById('timer-btn').textContent = 'Start'; renderTimer(); }
+    // Timer
+    let timerInterval = null, timerSec = 0, activeRecipe = null;
+    window.openTimer = (id) => {
+      activeRecipe = [...state.customRecipes, ...RECIPES].find(x => x.id === id);
+      if (!activeRecipe) return;
+      clearInterval(timerInterval); timerInterval = null; timerSec = 0;
+      timerTitle.textContent = `${activeRecipe.brewer} — ${activeRecipe.dripper}`;
+      timerSub.textContent = `${activeRecipe.dose}g → ${activeRecipe.water}g · ${activeRecipe.temp}`;
+      timerClock.textContent = '00:00';
+      timerStage.textContent = activeRecipe.stages[0]?.[2] || 'Ready';
+      timerToggleBtn.textContent = 'Start';
+      timerModal.classList.remove('hidden');
+    };
+    timerToggleBtn.onclick = () => {
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; timerToggleBtn.textContent = 'Resume'; return; }
+      timerToggleBtn.textContent = 'Pause';
+      timerInterval = setInterval(() => {
+        timerSec++;
+        const m = String(Math.floor(timerSec / 60)).padStart(2, '0');
+        const s = String(timerSec % 60).padStart(2, '0');
+        timerClock.textContent = `${m}:${s}`;
+        const st = activeRecipe.stages.find(x => timerSec >= x[0] && timerSec < x[1]);
+        timerStage.textContent = st ? st[2] : 'Drawdown complete';
+      }, 1000);
+    };
+    timerResetBtn.onclick = () => { clearInterval(timerInterval); timerInterval = null; timerSec = 0; timerClock.textContent = '00:00'; timerToggleBtn.textContent = 'Start'; };
+    closeTimerModal.onclick = () => { clearInterval(timerInterval); timerInterval = null; timerModal.classList.add('hidden'); };
 
-    // Init
-    populateGrinderSelect(document.getElementById('source-grinder'), 'c40');
-    populateGrinderSelect(document.getElementById('target-grinder'), 'zp6_dial');
-    populateGrinderSelect(document.getElementById('rec-grinder'), 'c40');
-    syncSliderBounds('c40');
-    renderConversion();
-    updateDoseDisplay();
-    populateRecipeFilters();
+    // Add Recipe Modal
+    addRecipeBtn.onclick = () => recipeModal.classList.remove('hidden');
+    closeRecipeModal.onclick = () => recipeModal.classList.add('hidden');
+    saveRecipeBtn.onclick = () => {
+      const brewer = newBrewer.value.trim();
+      if (!brewer) return showToast('Enter a brewer name');
+      const rec = {
+        id: 'custom-' + Date.now(),
+        year: 2026,
+        brewer,
+        country: 'Custom',
+        competition: 'Custom Recipe',
+        discipline: 'Filter',
+        coffee: newCoffee.value.trim() || 'House Lot',
+        dripper: newDripper.value.trim() || 'V60',
+        dose: parseFloat(newDose.value) || 15,
+        water: parseFloat(newWater.value) || 240,
+        c40: parseFloat(newC40.value) || 25,
+        temp: '93°C',
+        stages: [[0,45,'Bloom'],[45,150,'Pour & Drawdown']]
+      };
+      state.customRecipes.unshift(rec);
+      localStorage.setItem(STORAGE_KEYS.customRecipes, JSON.stringify(state.customRecipes));
+      recipeModal.classList.add('hidden');
+      renderRecipes();
+      showToast('Saved custom recipe');
+    };
+
+    // Bounds Modal
+    openBoundsModalBtn.onclick = () => {
+      boundsList.innerHTML = GRINDERS.map(g => {
+        const b = getBounds(g.id);
+        const pinned = state.pins.includes(g.id);
+        return `<div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-950 border border-white/10 text-xs">
+          <label class="flex items-center gap-2 font-medium">
+            <input type="checkbox" data-pin="${g.id}" ${pinned ? 'checked' : ''} />
+            ${g.brand} ${g.name}
+          </label>
+          <div class="flex items-center gap-2">
+            <span>Min µm</span><input type="number" step="0.1" data-min="${g.id}" value="${b.minUm}" class="w-20 rounded bg-slate-900 border border-white/10 px-2 py-1" />
+            <span>Max µm</span><input type="number" step="0.1" data-max="${g.id}" value="${b.maxUm}" class="w-20 rounded bg-slate-900 border border-white/10 px-2 py-1" />
+          </div>
+        </div>`;
+      }).join('');
+      boundsModal.classList.remove('hidden');
+    };
+    closeBoundsModal.onclick = () => boundsModal.classList.add('hidden');
+    resetBoundsBtn.onclick = () => { state.bounds = {}; localStorage.removeItem(STORAGE_KEYS.bounds); openBoundsModalBtn.click(); };
+    saveBoundsBtn.onclick = () => {
+      state.pins = [...boundsList.querySelectorAll('[data-pin]:checked')].map(i => i.dataset.pin);
+      boundsList.querySelectorAll('[data-min]').forEach(i => {
+        const id = i.dataset.min;
+        const maxEl = boundsList.querySelector(`[data-max="${id}"]`);
+        state.bounds[id] = { minUm: parseFloat(i.value), maxUm: parseFloat(maxEl.value) };
+      });
+      localStorage.setItem(STORAGE_KEYS.pins, JSON.stringify(state.pins));
+      localStorage.setItem(STORAGE_KEYS.bounds, JSON.stringify(state.bounds));
+      boundsModal.classList.add('hidden');
+      renderConvert();
+      showToast('Saved pins & micron bounds');
+    };
+
+    // Listeners
+    document.querySelectorAll('.tab-btn').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+    document.querySelectorAll('.lab-sub').forEach(b => b.onclick = () => { state.labTab = b.dataset.lab; renderLab(); });
+    srcSelect.onchange = () => { state.src = srcSelect.value; renderConvert(); };
+    dstSelect.onchange = () => { state.dst = dstSelect.value; renderConvert(); };
+    srcInput.oninput = () => { state.c40Value = parseFloat(srcInput.value) || 0; renderConvert(); };
+    srcSlider.oninput = () => { state.c40Value = parseFloat(srcSlider.value) || 0; renderConvert(); };
+    swapBtn.onclick = () => { [state.src, state.dst] = [state.dst, state.src]; srcSelect.value = state.src; dstSelect.value = state.dst; renderConvert(); };
+    toggleStrictBtn.onclick = () => { state.strict = !state.strict; localStorage.setItem(STORAGE_KEYS.strict, JSON.stringify(state.strict)); renderConvert(); };
+    drawerToggle.onclick = () => { const h = drawerPanel.classList.toggle('hidden'); drawerChevron.textContent = h ? '▾' : '▴'; };
+    nudgeFiner.onclick = () => { state.c40Value = Math.max(1, Number((state.c40Value - 1).toFixed(1))); renderConvert(); };
+    nudgeCoarser.onclick = () => { state.c40Value = Math.min(40, Number((state.c40Value + 1).toFixed(1))); renderConvert(); };
+    doseInput.oninput = updateRatio;
+    waterInput.oninput = updateRatio;
+    recipeSearch.oninput = renderRecipes;
+    countryFilter.onchange = renderRecipes;
+    dripperFilter.onchange = renderRecipes;
+
+    // Init filters
+    countryFilter.innerHTML += [...new Set(RECIPES.map(r => r.country))].map(c => `<option value="${c}">${c}</option>`).join('');
+    dripperFilter.innerHTML += [...new Set(RECIPES.map(r => r.dripper))].map(d => `<option value="${d}">${d}</option>`).join('');
+
+    populateSelects();
+    renderConvert();
     renderRecipes();
     renderLab();
   </script>
