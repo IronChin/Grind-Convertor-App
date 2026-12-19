@@ -358,12 +358,13 @@
               <option value="3">🥉 3rd Place</option>
               <option value="0">Finalist / Custom</option>
             </select>
+            <input id="rec-competition" type="text" placeholder="Competition (e.g. World Brewers Cup)" class="bg-surface-900 border border-surface-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:border-amber-500 outline-none" />
             <input id="rec-brewer" type="text" required placeholder="Dripper (e.g. Hario V60)" class="bg-surface-900 border border-surface-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:border-amber-500 outline-none" />
             <input id="rec-dose" type="text" required placeholder="Dose (e.g. 15g)" class="bg-surface-900 border border-surface-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:border-amber-500 outline-none" />
             <input id="rec-water" type="text" required placeholder="Water (e.g. 250g)" class="bg-surface-900 border border-surface-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:border-amber-500 outline-none" />
-            <input id="rec-c40" type="number" step="0.5" min="1" max="45" required placeholder="C40 Clicks (e.g. 24)" class="bg-surface-900 border border-surface-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:border-amber-500 outline-none" />
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <input id="rec-c40" type="number" step="0.5" min="1" max="45" required placeholder="C40 Clicks (e.g. 24)" class="bg-surface-900 border border-surface-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:border-amber-500 outline-none" />
             <input id="rec-temp" type="text" placeholder="Temp (e.g. 92°C)" class="bg-surface-900 border border-surface-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:border-amber-500 outline-none" />
             <input id="rec-time" type="text" placeholder="Total Time (e.g. 2:45)" class="bg-surface-900 border border-surface-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:border-amber-500 outline-none" />
           </div>
@@ -546,27 +547,27 @@
 
     // ==================== RECIPES CATALOG ====================
     const DEFAULT_RECIPES = [
-      { id: '2026-1', name: 'Nas Jaafar', year: 2026, country: 'Malaysia', rank: 1, brewer: 'UFO V3 + Hario Switch', dose: '15g', water: '200g', temp: '92°C', time: '2:10', c40: 26, notes: 'Hybrid switch recipe (~700 µm): 100g circular percolation (switch open), close at 0:58, 100g immersion pour at 1:00, open at 2:00.' },
-      { id: '2026-2', name: 'Simon Gautherin', year: 2026, country: 'Australia', rank: 2, brewer: 'NextLevel Pulsar', dose: '15g', water: '200g', temp: '89°C', time: '2:00', c40: 31, notes: 'No-bypass valve control (~850 µm): 100g closed-valve steep, release first 10g at 0:40–0:45, re-close, pour to 200g at 1:20 and drain.' },
-      { id: '2026-3', name: 'Bavis Kwong', year: 2026, country: 'Hong Kong', rank: 3, brewer: 'Contour Drip', dose: '16g', water: '215g', temp: '94°C', time: '3:30', c40: 33, notes: 'Split-bed "sandwich" with two Sibarist FAST papers: 2g fines (<900 µm) sealed below, 14g coarse above; 5 spiral pours (15g + 4×50g).' },
-      { id: '2025-1', name: 'George Peng', year: 2025, country: 'China', rank: 1, brewer: 'Solo Dripper', dose: '15g', water: '210g', temp: '96°C → 80°C', time: '1:45', c40: 26, notes: 'Temperature-stepped 3-pour: 30g bloom & 90g at 96°C, then 90g at 80°C via Melodrip. Rest in carafe to 65°C before serving.' },
-      { id: '2025-2', name: 'Bayu Prawiro', year: 2025, country: 'Indonesia', rank: 2, brewer: 'Hario Switch', dose: '15g', water: '220g', temp: '93°C → 88°C', time: '2:20', c40: 28, notes: 'Drip Assist + Sibarist FAST: 40g open bloom at 93°C, close switch at 0:40, pour 80g & 100g at 88°C, open valve at 2:00.' },
-      { id: '2025-3', name: 'Carlos Escobar', year: 2025, country: 'Colombia', rank: 3, brewer: 'Hario Switch', dose: '14.5g', water: '200g', temp: '90°C', time: '2:00', c40: 24, notes: 'Selective Flow method: 100g closed-valve immersion for 1:00–1:20, discard first salty drops, then 100g open percolation.' },
-      { id: '2024-1', name: 'Martin Wölfl', year: 2024, country: 'Austria', rank: 1, brewer: 'Orea V4 Narrow', dose: '17g', water: '270g', temp: '93°C', time: '2:45', c40: 25, notes: 'Melodrip-assisted flat-bottom pour for high clarity and sweetness.' },
-      { id: '2024-2', name: 'Wataru Iida', year: 2024, country: 'Japan', rank: 2, brewer: 'Hario Switch', dose: '15g', water: '230g', temp: '91°C', time: '3:00', c40: 24, notes: 'Hybrid percolation and steep phases for balanced acidity and body.' },
-      { id: '2024-3', name: 'Ryan Wibawa', year: 2024, country: 'Indonesia', rank: 3, brewer: 'Hario V60', dose: '15g', water: '250g', temp: '92°C', time: '2:40', c40: 23, notes: 'Classic 4-pour structure finishing with gentle swirl.' },
-      { id: '2023-1', name: 'Boram Um', year: 2023, country: 'Brazil', rank: 1, brewer: 'Orea V3', dose: '16g', water: '250g', temp: '92°C', time: '2:35', c40: 26, notes: 'Coarser grind with fast drawdown and structured pulse pours.' },
-      { id: '2023-2', name: 'Giacomo Vannelli', year: 2023, country: 'Italy', rank: 2, brewer: 'Hario V60', dose: '16g', water: '240g', temp: '93°C', time: '2:45', c40: 22, notes: 'Balanced floral profile with controlled center pours.' },
-      { id: '2023-3', name: 'Savina Giachgia', year: 2023, country: 'Greece', rank: 3, brewer: 'Kalita Wave 155', dose: '15g', water: '240g', temp: '92°C', time: '2:50', c40: 25, notes: 'Even saturation with gentle spiral pours.' },
-      { id: '2022-1', name: 'Sherry Hsu', year: 2022, country: 'Taiwan', rank: 1, brewer: 'Hario Switch', dose: '20g', water: '280g', temp: '90°C', time: '2:55', c40: 24, notes: 'Closed-valve bloom followed by open percolation and short steep.' },
-      { id: '2022-2', name: 'Elika Liftee', year: 2022, country: 'USA', rank: 2, brewer: 'Orea V3', dose: '15g', water: '250g', temp: '93°C', time: '2:30', c40: 25, notes: 'High-agitation bloom with low-bypass flat filter.' },
-      { id: '2022-3', name: 'Elysia Tan', year: 2022, country: 'Singapore', rank: 3, brewer: 'Origami Dripper', dose: '15g', water: '240g', temp: '91°C', time: '2:40', c40: 23, notes: 'Sweet and juicy cup using conical paper filters.' },
-      { id: '2021-1', name: 'Matt Winton', year: 2021, country: 'Switzerland', rank: 1, brewer: 'Hario V60', dose: '20g', water: '300g', temp: '93°C', time: '3:30', c40: 28, notes: '5 equal 60g pours letting the bed drain nearly dry between each.' },
-      { id: '2021-2', name: 'Daiki Hatakeyama', year: 2021, country: 'Japan', rank: 2, brewer: 'Hario V60', dose: '16g', water: '240g', temp: '92°C', time: '2:30', c40: 22, notes: 'Finer grind targeting vibrant aromatics and clean finish.' },
-      { id: '2021-3', name: 'Elika Liftee', year: 2021, country: 'USA', rank: 3, brewer: 'Kalita Wave 185', dose: '18g', water: '290g', temp: '93°C', time: '3:00', c40: 26, notes: 'Steady pulse pouring for round syrupy body.' },
-      { id: '2019-1', name: 'Du Jianing', year: 2019, country: 'China', rank: 1, brewer: 'Origami Dripper', dose: '15g', water: '240g', temp: '91°C', time: '2:45', c40: 23, notes: 'Two-temperature pour approach for sweet complexity.' },
-      { id: '2018-1', name: 'Emi Fukahori', year: 2018, country: 'Switzerland', rank: 1, brewer: 'Gina Hybrid', dose: '17g', water: '220g', temp: '95°C', time: '2:50', c40: 26, notes: 'Combined immersion and percolation phases with variable temp.' },
-      { id: '2016-1', name: 'Tetsu Kasuya', year: 2016, country: 'Japan', rank: 1, brewer: 'Hario V60', dose: '20g', water: '300g', temp: '92°C', time: '3:30', c40: 32, notes: 'Famous 4:6 method: 40% controls sweetness/acidity, 60% controls strength.' },
+      { id: '2026-1', name: 'Nas Jaafar', year: 2026, country: 'Malaysia', rank: 1, competition: 'World Brewers Cup (Brussels)', brewer: 'UFO V3 + Hario Switch', dose: '15g', water: '200g', temp: '92°C', time: '2:10', c40: 26, notes: 'Hybrid switch recipe (~700 µm): 100g circular percolation (switch open), close at 0:58, 100g immersion pour at 1:00, open at 2:00.' },
+      { id: '2026-2', name: 'Simon Gautherin', year: 2026, country: 'Australia', rank: 2, competition: 'World Brewers Cup (Brussels)', brewer: 'NextLevel Pulsar', dose: '15g', water: '200g', temp: '89°C', time: '2:00', c40: 31, notes: 'No-bypass valve control (~850 µm): 100g closed-valve steep, release first 10g at 0:40–0:45, re-close, pour to 200g at 1:20 and drain.' },
+      { id: '2026-3', name: 'Bavis Kwong', year: 2026, country: 'Hong Kong', rank: 3, competition: 'World Brewers Cup (Brussels)', brewer: 'Contour Drip', dose: '16g', water: '215g', temp: '94°C', time: '3:30', c40: 33, notes: 'Split-bed "sandwich" with two Sibarist FAST papers: 2g fines (<900 µm) sealed below, 14g coarse above; 5 spiral pours (15g + 4×50g).' },
+      { id: '2025-1', name: 'George Peng', year: 2025, country: 'China', rank: 1, competition: 'World Brewers Cup (Jakarta)', brewer: 'Solo Dripper', dose: '15g', water: '210g', temp: '96°C → 80°C', time: '1:45', c40: 26, notes: 'Temperature-stepped 3-pour: 30g bloom & 90g at 96°C, then 90g at 80°C via Melodrip. Rest in carafe to 65°C before serving.' },
+      { id: '2025-2', name: 'Bayu Prawiro', year: 2025, country: 'Indonesia', rank: 2, competition: 'World Brewers Cup (Jakarta)', brewer: 'Hario Switch', dose: '15g', water: '220g', temp: '93°C → 88°C', time: '2:20', c40: 28, notes: 'Drip Assist + Sibarist FAST: 40g open bloom at 93°C, close switch at 0:40, pour 80g & 100g at 88°C, open valve at 2:00.' },
+      { id: '2025-3', name: 'Carlos Escobar', year: 2025, country: 'Colombia', rank: 3, competition: 'World Brewers Cup (Jakarta)', brewer: 'Hario Switch', dose: '14.5g', water: '200g', temp: '90°C', time: '2:00', c40: 24, notes: 'Selective Flow method: 100g closed-valve immersion for 1:00–1:20, discard first salty drops, then 100g open percolation.' },
+      { id: '2024-1', name: 'Martin Wölfl', year: 2024, country: 'Austria', rank: 1, competition: 'World Brewers Cup (Chicago)', brewer: 'Orea V4 Narrow', dose: '17g', water: '270g', temp: '93°C', time: '2:45', c40: 25, notes: 'Melodrip-assisted flat-bottom pour for high clarity and sweetness.' },
+      { id: '2024-2', name: 'Wataru Iida', year: 2024, country: 'Japan', rank: 2, competition: 'World Brewers Cup (Chicago)', brewer: 'Hario Switch', dose: '15g', water: '230g', temp: '91°C', time: '3:00', c40: 24, notes: 'Hybrid percolation and steep phases for balanced acidity and body.' },
+      { id: '2024-3', name: 'Ryan Wibawa', year: 2024, country: 'Indonesia', rank: 3, competition: 'World Brewers Cup (Chicago)', brewer: 'Hario V60', dose: '15g', water: '250g', temp: '92°C', time: '2:40', c40: 23, notes: 'Classic 4-pour structure finishing with gentle swirl.' },
+      { id: '2023-1', name: 'Boram Um', year: 2023, country: 'Brazil', rank: 1, competition: 'World Brewers Cup (Athens)', brewer: 'Orea V3', dose: '16g', water: '250g', temp: '92°C', time: '2:35', c40: 26, notes: 'Coarser grind with fast drawdown and structured pulse pours.' },
+      { id: '2023-2', name: 'Giacomo Vannelli', year: 2023, country: 'Italy', rank: 2, competition: 'World Brewers Cup (Athens)', brewer: 'Hario V60', dose: '16g', water: '240g', temp: '93°C', time: '2:45', c40: 22, notes: 'Balanced floral profile with controlled center pours.' },
+      { id: '2023-3', name: 'Savina Giachgia', year: 2023, country: 'Greece', rank: 3, competition: 'World Brewers Cup (Athens)', brewer: 'Kalita Wave 155', dose: '15g', water: '240g', temp: '92°C', time: '2:50', c40: 25, notes: 'Even saturation with gentle spiral pours.' },
+      { id: '2022-1', name: 'Sherry Hsu', year: 2022, country: 'Taiwan', rank: 1, competition: 'World Brewers Cup (Melbourne)', brewer: 'Hario Switch', dose: '20g', water: '280g', temp: '90°C', time: '2:55', c40: 24, notes: 'Closed-valve bloom followed by open percolation and short steep.' },
+      { id: '2022-2', name: 'Elika Liftee', year: 2022, country: 'USA', rank: 2, competition: 'World Brewers Cup (Melbourne)', brewer: 'Orea V3', dose: '15g', water: '250g', temp: '93°C', time: '2:30', c40: 25, notes: 'High-agitation bloom with low-bypass flat filter.' },
+      { id: '2022-3', name: 'Elysia Tan', year: 2022, country: 'Singapore', rank: 3, competition: 'World Brewers Cup (Melbourne)', brewer: 'Origami Dripper', dose: '15g', water: '240g', temp: '91°C', time: '2:40', c40: 23, notes: 'Sweet and juicy cup using conical paper filters.' },
+      { id: '2021-1', name: 'Matt Winton', year: 2021, country: 'Switzerland', rank: 1, competition: 'World Brewers Cup (Milan)', brewer: 'Hario V60', dose: '20g', water: '300g', temp: '93°C', time: '3:30', c40: 28, notes: '5 equal 60g pours letting the bed drain nearly dry between each.' },
+      { id: '2021-2', name: 'Daiki Hatakeyama', year: 2021, country: 'Japan', rank: 2, competition: 'World Brewers Cup (Milan)', brewer: 'Hario V60', dose: '16g', water: '240g', temp: '92°C', time: '2:30', c40: 22, notes: 'Finer grind targeting vibrant aromatics and clean finish.' },
+      { id: '2021-3', name: 'Elika Liftee', year: 2021, country: 'USA', rank: 3, competition: 'World Brewers Cup (Milan)', brewer: 'Kalita Wave 185', dose: '18g', water: '290g', temp: '93°C', time: '3:00', c40: 26, notes: 'Steady pulse pouring for round syrupy body.' },
+      { id: '2019-1', name: 'Du Jianing', year: 2019, country: 'China', rank: 1, competition: 'World Brewers Cup (Boston)', brewer: 'Origami Dripper', dose: '15g', water: '240g', temp: '91°C', time: '2:45', c40: 23, notes: 'Two-temperature pour approach for sweet complexity.' },
+      { id: '2018-1', name: 'Emi Fukahori', year: 2018, country: 'Switzerland', rank: 1, competition: 'World Brewers Cup (Belo Horizonte)', brewer: 'Gina Hybrid', dose: '17g', water: '220g', temp: '95°C', time: '2:50', c40: 26, notes: 'Combined immersion and percolation phases with variable temp.' },
+      { id: '2016-1', name: 'Tetsu Kasuya', year: 2016, country: 'Japan', rank: 1, competition: 'World Brewers Cup (Dublin)', brewer: 'Hario V60', dose: '20g', water: '300g', temp: '92°C', time: '3:30', c40: 32, notes: 'Famous 4:6 method: 40% controls sweetness/acidity, 60% controls strength.' },
     ];
 
     const RECIPES_STORAGE_KEY = 'grind_converter_custom_recipes_v1';
@@ -1018,7 +1019,7 @@
             <div class="flex items-start justify-between gap-3">
               <div>
                 <h3 class="text-base font-semibold text-white">${medal ? medal + ' ' : ''}${r.name}</h3>
-                <p class="text-xs text-neutral-400">${r.year} &middot; ${r.country}</p>
+                <p class="text-xs text-neutral-400">${r.year} &middot; ${r.country}${r.competition ? ` &middot; <span class="text-neutral-300">${r.competition}</span>` : ''}</p>
               </div>
               <span class="text-[11px] font-medium text-amber-300 bg-amber-500/10 border border-amber-500/25 px-2.5 py-1 rounded-full shrink-0">
                 ${r.c40} C40
@@ -1173,6 +1174,7 @@
         year: Number(document.getElementById('rec-year').value),
         country: document.getElementById('rec-country').value.trim(),
         rank: Number(document.getElementById('rec-rank').value),
+        competition: document.getElementById('rec-competition').value.trim() || 'Custom Recipe',
         brewer: document.getElementById('rec-brewer').value.trim(),
         dose: document.getElementById('rec-dose').value.trim(),
         water: document.getElementById('rec-water').value.trim(),
