@@ -103,7 +103,7 @@
               C40 Reference Model
             </span>
           </div>
-          <p class="text-xs text-neutral-400 hidden sm:block">35 grinders &middot; Specialty coffee &amp; competition recipes</p>
+          <p class="text-xs text-neutral-400 hidden sm:block">33 grinders &middot; Specialty coffee &amp; competition recipes</p>
         </div>
       </div>
 
@@ -122,6 +122,13 @@
           class="px-4 py-1.5 text-sm font-medium rounded-full transition-all text-neutral-400 hover:text-neutral-100"
         >
           Recipes
+        </button>
+        <button
+          id="tab-lab"
+          type="button"
+          class="px-4 py-1.5 text-sm font-medium rounded-full transition-all text-neutral-400 hover:text-neutral-100"
+        >
+          Lab
         </button>
       </nav>
     </div>
@@ -215,7 +222,7 @@
           <div id="output-card" class="bg-gradient-to-br from-amber-500/10 to-orange-500/5 border border-amber-500/30 rounded-2xl p-5 flex flex-col justify-between space-y-3 transition-colors">
             <div class="flex items-center justify-between">
               <span id="output-label" class="text-xs font-medium uppercase tracking-wider text-amber-300">Converted Setting</span>
-              <span id="target-range-badge" class="text-xs font-mono text-amber-200/80 bg-amber-500/15 px-2.5 py-0.5 rounded-full">0–9 dial</span>
+              <span id="target-range-badge" class="text-xs font-mono text-amber-200/80 bg-amber-500/15 px-2.5 py-0.5 rounded-full">0–9.1 dial</span>
             </div>
             <div class="flex items-baseline justify-between gap-2">
               <div id="target-value-display" class="text-3xl sm:text-4xl font-bold font-mono tabular-nums text-amber-400">3.6</div>
@@ -286,6 +293,7 @@
                 <input id="water-input" type="number" min="50" max="1500" step="5" value="240" class="w-20 rounded-lg bg-surface-900 border border-surface-700 px-2 py-1 text-white font-mono outline-none focus:border-amber-500" />
                 <span class="text-neutral-500">g</span>
               </div>
+              <p class="text-[10px] text-neutral-500">Ratio stays locked when adjusting dose or water.</p>
             </div>
           </div>
         </div>
@@ -359,6 +367,7 @@
               <option value="0">Finalist / Custom</option>
             </select>
             <input id="rec-competition" type="text" placeholder="Competition (e.g. World Brewers Cup)" class="bg-surface-900 border border-surface-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:border-amber-500 outline-none" />
+            <input id="rec-coffee" type="text" placeholder="Coffee / Variety (e.g. Panama Geisha)" class="bg-surface-900 border border-surface-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:border-amber-500 outline-none" />
             <input id="rec-brewer" type="text" required placeholder="Dripper (e.g. Hario V60)" class="bg-surface-900 border border-surface-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:border-amber-500 outline-none" />
             <input id="rec-dose" type="text" required placeholder="Dose (e.g. 15g)" class="bg-surface-900 border border-surface-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:border-amber-500 outline-none" />
             <input id="rec-water" type="text" required placeholder="Water (e.g. 250g)" class="bg-surface-900 border border-surface-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:border-amber-500 outline-none" />
@@ -368,7 +377,7 @@
             <input id="rec-temp" type="text" placeholder="Temp (e.g. 92°C)" class="bg-surface-900 border border-surface-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:border-amber-500 outline-none" />
             <input id="rec-time" type="text" placeholder="Total Time (e.g. 2:45)" class="bg-surface-900 border border-surface-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:border-amber-500 outline-none" />
           </div>
-          <textarea id="rec-notes" rows="2" placeholder="Pour structure & notes..." class="w-full bg-surface-900 border border-surface-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:border-amber-500 outline-none"></textarea>
+          <textarea id="rec-notes" rows="2" placeholder="Pour structure & notes (one step per line for numbered steps)..." class="w-full bg-surface-900 border border-surface-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:border-amber-500 outline-none"></textarea>
           <div class="flex justify-end gap-2">
             <button type="button" id="cancel-recipe-btn" class="px-4 py-2 text-xs font-medium rounded-full bg-surface-800 hover:bg-surface-700 text-neutral-300">Cancel</button>
             <button type="submit" class="px-4 py-2 text-xs font-medium rounded-full bg-amber-500 hover:bg-amber-400 text-surface-950">Save Recipe</button>
@@ -401,6 +410,22 @@
 
       <!-- Recipes Grid -->
       <div id="recipes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ==================== LAB VIEW ==================== -->
+    <section id="view-lab" class="hidden space-y-5">
+      <div class="bg-surface-900 border border-surface-800 rounded-3xl p-5 sm:p-6 space-y-4">
+        <div>
+          <h2 class="text-lg font-semibold text-white">Brewing Lab</h2>
+          <p class="text-xs text-neutral-400">Reference notes on championship coffees, brewer pairings, and water chemistry.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-lab="winners" class="lab-sub px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-amber-500 text-surface-950 transition-colors">Winners &amp; Bean History</button>
+          <button type="button" data-lab="pairings" class="lab-sub px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-surface-850 text-neutral-300 border border-surface-700 hover:border-surface-600 transition-colors">Brewer Pairings</button>
+          <button type="button" data-lab="water" class="lab-sub px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-surface-850 text-neutral-300 border border-surface-700 hover:border-surface-600 transition-colors">Water / PPM</button>
+        </div>
+      </div>
+      <div id="lab-content" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
   </main>
 
@@ -547,31 +572,68 @@
 
     // ==================== RECIPES CATALOG ====================
     const DEFAULT_RECIPES = [
-      { id: '2026-1', name: 'Nas Jaafar', year: 2026, country: 'Malaysia', rank: 1, competition: 'World Brewers Cup (Brussels)', brewer: 'UFO V3 + Hario Switch', dose: '15g', water: '200g', temp: '92°C', time: '2:10', c40: 26, notes: 'Hybrid switch recipe (~700 µm): 100g circular percolation (switch open), close at 0:58, 100g immersion pour at 1:00, open at 2:00.' },
-      { id: '2026-2', name: 'Simon Gautherin', year: 2026, country: 'Australia', rank: 2, competition: 'World Brewers Cup (Brussels)', brewer: 'NextLevel Pulsar', dose: '15g', water: '200g', temp: '89°C', time: '2:00', c40: 31, notes: 'No-bypass valve control (~850 µm): 100g closed-valve steep, release first 10g at 0:40–0:45, re-close, pour to 200g at 1:20 and drain.' },
-      { id: '2026-3', name: 'Bavis Kwong', year: 2026, country: 'Hong Kong', rank: 3, competition: 'World Brewers Cup (Brussels)', brewer: 'Contour Drip', dose: '16g', water: '215g', temp: '94°C', time: '3:30', c40: 33, notes: 'Split-bed "sandwich" with two Sibarist FAST papers: 2g fines (<900 µm) sealed below, 14g coarse above; 5 spiral pours (15g + 4×50g).' },
-      { id: '2025-1', name: 'George Peng', year: 2025, country: 'China', rank: 1, competition: 'World Brewers Cup (Jakarta)', brewer: 'Solo Dripper', dose: '15g', water: '210g', temp: '96°C → 80°C', time: '1:45', c40: 26, notes: 'Temperature-stepped 3-pour: 30g bloom & 90g at 96°C, then 90g at 80°C via Melodrip. Rest in carafe to 65°C before serving.' },
-      { id: '2025-2', name: 'Bayu Prawiro', year: 2025, country: 'Indonesia', rank: 2, competition: 'World Brewers Cup (Jakarta)', brewer: 'Hario Switch', dose: '15g', water: '220g', temp: '93°C → 88°C', time: '2:20', c40: 28, notes: 'Drip Assist + Sibarist FAST: 40g open bloom at 93°C, close switch at 0:40, pour 80g & 100g at 88°C, open valve at 2:00.' },
-      { id: '2025-3', name: 'Carlos Escobar', year: 2025, country: 'Colombia', rank: 3, competition: 'World Brewers Cup (Jakarta)', brewer: 'Hario Switch', dose: '14.5g', water: '200g', temp: '90°C', time: '2:00', c40: 24, notes: 'Selective Flow method: 100g closed-valve immersion for 1:00–1:20, discard first salty drops, then 100g open percolation.' },
-      { id: '2024-1', name: 'Martin Wölfl', year: 2024, country: 'Austria', rank: 1, competition: 'World Brewers Cup (Chicago)', brewer: 'Orea V4 Narrow', dose: '17g', water: '270g', temp: '93°C', time: '2:45', c40: 25, notes: 'Melodrip-assisted flat-bottom pour for high clarity and sweetness.' },
-      { id: '2024-2', name: 'Wataru Iida', year: 2024, country: 'Japan', rank: 2, competition: 'World Brewers Cup (Chicago)', brewer: 'Hario Switch', dose: '15g', water: '230g', temp: '91°C', time: '3:00', c40: 24, notes: 'Hybrid percolation and steep phases for balanced acidity and body.' },
-      { id: '2024-3', name: 'Ryan Wibawa', year: 2024, country: 'Indonesia', rank: 3, competition: 'World Brewers Cup (Chicago)', brewer: 'Hario V60', dose: '15g', water: '250g', temp: '92°C', time: '2:40', c40: 23, notes: 'Classic 4-pour structure finishing with gentle swirl.' },
-      { id: '2023-1', name: 'Boram Um', year: 2023, country: 'Brazil', rank: 1, competition: 'World Brewers Cup (Athens)', brewer: 'Orea V3', dose: '16g', water: '250g', temp: '92°C', time: '2:35', c40: 26, notes: 'Coarser grind with fast drawdown and structured pulse pours.' },
-      { id: '2023-2', name: 'Giacomo Vannelli', year: 2023, country: 'Italy', rank: 2, competition: 'World Brewers Cup (Athens)', brewer: 'Hario V60', dose: '16g', water: '240g', temp: '93°C', time: '2:45', c40: 22, notes: 'Balanced floral profile with controlled center pours.' },
-      { id: '2023-3', name: 'Savina Giachgia', year: 2023, country: 'Greece', rank: 3, competition: 'World Brewers Cup (Athens)', brewer: 'Kalita Wave 155', dose: '15g', water: '240g', temp: '92°C', time: '2:50', c40: 25, notes: 'Even saturation with gentle spiral pours.' },
-      { id: '2022-1', name: 'Sherry Hsu', year: 2022, country: 'Taiwan', rank: 1, competition: 'World Brewers Cup (Melbourne)', brewer: 'Hario Switch', dose: '20g', water: '280g', temp: '90°C', time: '2:55', c40: 24, notes: 'Closed-valve bloom followed by open percolation and short steep.' },
-      { id: '2022-2', name: 'Elika Liftee', year: 2022, country: 'USA', rank: 2, competition: 'World Brewers Cup (Melbourne)', brewer: 'Orea V3', dose: '15g', water: '250g', temp: '93°C', time: '2:30', c40: 25, notes: 'High-agitation bloom with low-bypass flat filter.' },
-      { id: '2022-3', name: 'Elysia Tan', year: 2022, country: 'Singapore', rank: 3, competition: 'World Brewers Cup (Melbourne)', brewer: 'Origami Dripper', dose: '15g', water: '240g', temp: '91°C', time: '2:40', c40: 23, notes: 'Sweet and juicy cup using conical paper filters.' },
-      { id: '2021-1', name: 'Matt Winton', year: 2021, country: 'Switzerland', rank: 1, competition: 'World Brewers Cup (Milan)', brewer: 'Hario V60', dose: '20g', water: '300g', temp: '93°C', time: '3:30', c40: 28, notes: '5 equal 60g pours letting the bed drain nearly dry between each.' },
-      { id: '2021-2', name: 'Daiki Hatakeyama', year: 2021, country: 'Japan', rank: 2, competition: 'World Brewers Cup (Milan)', brewer: 'Hario V60', dose: '16g', water: '240g', temp: '92°C', time: '2:30', c40: 22, notes: 'Finer grind targeting vibrant aromatics and clean finish.' },
-      { id: '2021-3', name: 'Elika Liftee', year: 2021, country: 'USA', rank: 3, competition: 'World Brewers Cup (Milan)', brewer: 'Kalita Wave 185', dose: '18g', water: '290g', temp: '93°C', time: '3:00', c40: 26, notes: 'Steady pulse pouring for round syrupy body.' },
-      { id: '2019-1', name: 'Du Jianing', year: 2019, country: 'China', rank: 1, competition: 'World Brewers Cup (Boston)', brewer: 'Origami Dripper', dose: '15g', water: '240g', temp: '91°C', time: '2:45', c40: 23, notes: 'Two-temperature pour approach for sweet complexity.' },
-      { id: '2018-1', name: 'Emi Fukahori', year: 2018, country: 'Switzerland', rank: 1, competition: 'World Brewers Cup (Belo Horizonte)', brewer: 'Gina Hybrid', dose: '17g', water: '220g', temp: '95°C', time: '2:50', c40: 26, notes: 'Combined immersion and percolation phases with variable temp.' },
-      { id: '2016-1', name: 'Tetsu Kasuya', year: 2016, country: 'Japan', rank: 1, competition: 'World Brewers Cup (Dublin)', brewer: 'Hario V60', dose: '20g', water: '300g', temp: '92°C', time: '3:30', c40: 32, notes: 'Famous 4:6 method: 40% controls sweetness/acidity, 60% controls strength.' },
+      {
+        id: '2026-1', name: 'Nas Jaafar', year: 2026, country: 'Malaysia', rank: 1,
+        competition: 'World Brewers Cup (Brussels)', coffee: 'Panama Finca Nuguo Geisha (Natural Anaerobic)',
+        brewer: 'UFO V3 + Hario Switch', dose: '15g', water: '200g', temp: '92°C', time: '2:10', c40: 26,
+        notes: 'Hybrid switch recipe (~700 µm) balancing clarity and sweetness.',
+        steps: ['0:00 — Switch OPEN: pour 100g circular percolation', '0:58 — Close the Hario Switch valve', '1:00 — Pour 100g immersion pour (200g total)', '2:00 — Open valve and let drain (~2:10)']
+      },
+      {
+        id: '2026-2', name: 'Simon Gautherin', year: 2026, country: 'Australia', rank: 2,
+        competition: 'World Brewers Cup (Brussels)', coffee: 'Panama Geisha Podium Lot',
+        brewer: 'NextLevel Pulsar', dose: '15g', water: '200g', temp: '89°C', time: '2:00', c40: 31,
+        notes: 'No-bypass valve control (~850 µm) for clean, floral aromatics.',
+        steps: ['0:00 — Valve CLOSED: pour 100g to steep', '0:40 — Release first 10g, then re-close valve', '1:20 — Pour to 200g total', '1:30 — Open valve and complete drawdown']
+      },
+      {
+        id: '2026-3', name: 'Bavis Kwong', year: 2026, country: 'Hong Kong', rank: 3,
+        competition: 'World Brewers Cup (Brussels)', coffee: 'Competition Geisha Split-Bed Lot',
+        brewer: 'Contour Drip', dose: '16g', water: '215g', temp: '94°C', time: '3:30', c40: 33,
+        notes: 'Split-bed "sandwich" with two Sibarist FAST papers.',
+        steps: ['Prep — Place 2g fines (<900 µm) below, 14g coarse above', '0:00 — 15g bloom spiral pour', '0:30 — 50g spiral pour (65g total)', '1:10 — 50g spiral pour (115g total)', '1:50 — 50g spiral pour (165g total)', '2:30 — 50g spiral pour (215g total)']
+      },
+      {
+        id: '2025-1', name: 'George Peng', year: 2025, country: 'China', rank: 1,
+        competition: 'World Brewers Cup (Jakarta)', coffee: 'Forest-Grown Panama Geisha (Triple Roast)',
+        brewer: 'Solo Dripper', dose: '15g', water: '210g', temp: '96°C → 80°C', time: '1:45', c40: 26,
+        notes: 'Temperature-stepped 3-pour with Melodrip to highlight sweetness.',
+        steps: ['0:00 — 30g bloom at 96°C', '0:30 — 90g pour at 96°C via Melodrip (120g total)', '1:05 — 90g pour at 80°C via Melodrip (210g total)', 'Finish — Rest in carafe to 65°C before serving']
+      },
+      {
+        id: '2025-2', name: 'Bayu Prawiro', year: 2025, country: 'Indonesia', rank: 2,
+        competition: 'World Brewers Cup (Jakarta)', coffee: 'Indonesian / Panama Competition Geisha',
+        brewer: 'Hario Switch', dose: '15g', water: '220g', temp: '93°C → 88°C', time: '2:20', c40: 28,
+        notes: 'Drip Assist + Sibarist FAST hybrid immersion.',
+        steps: ['0:00 — Switch OPEN: 40g bloom at 93°C', '0:40 — Close switch valve', '0:45 — Pour 80g at 88°C (120g total)', '1:20 — Pour 100g at 88°C (220g total)', '2:00 — Open valve and drain (~2:20)']
+      },
+      {
+        id: '2025-3', name: 'Carlos Escobar', year: 2025, country: 'Colombia', rank: 3,
+        competition: 'World Brewers Cup (Jakarta)', coffee: 'Colombian High-Altitude Geisha',
+        brewer: 'Hario Switch', dose: '14.5g', water: '200g', temp: '90°C', time: '2:00', c40: 24,
+        notes: 'Selective Flow method to reduce astringency and saltiness.',
+        steps: ['0:00 — Switch CLOSED: pour 100g and steep 1:00–1:20', '1:20 — Discard the first salty drops, keep open', '1:30 — Pour 100g open percolation (200g total)']
+      },
+      { id: '2024-1', name: 'Martin Wölfl', year: 2024, country: 'Austria', rank: 1, competition: 'World Brewers Cup (Chicago)', coffee: 'Panama Finca Maya Geisha (Washed)', brewer: 'Orea V4 Narrow', dose: '17g', water: '270g', temp: '93°C', time: '2:45', c40: 25, notes: 'Melodrip-assisted flat-bottom pour for high clarity and sweetness.', steps: ['0:00 — 60g bloom (no Melodrip), gentle swirl', '0:40 — 60g pour via Melodrip (120g total)', '1:15 — 60g pour via Melodrip (180g total)', '1:45 — 60g pour via Melodrip (240g total)', '2:15 — 30g finish pour (270g total), drain ~2:45'] },
+      { id: '2024-2', name: 'Wataru Iida', year: 2024, country: 'Japan', rank: 2, competition: 'World Brewers Cup (Chicago)', coffee: 'Panama Geisha (Natural)', brewer: 'Hario Switch', dose: '15g', water: '230g', temp: '91°C', time: '3:00', c40: 24, notes: 'Hybrid percolation and steep phases for balanced acidity and body.', steps: ['0:00 — Switch OPEN: 50g bloom', '0:35 — 70g circular pour (120g total)', '1:15 — Close valve, pour 110g (230g total)', '2:00 — Open valve and drain (~3:00)'] },
+      { id: '2024-3', name: 'Ryan Wibawa', year: 2024, country: 'Indonesia', rank: 3, competition: 'World Brewers Cup (Chicago)', brewer: 'Hario V60', coffee: 'Indonesia Excelsa + Panama Geisha Blend', dose: '15g', water: '250g', temp: '92°C', time: '2:40', c40: 23, notes: 'Classic 4-pour structure finishing with gentle swirl.', steps: ['0:00 — 50g bloom', '0:40 — 70g spiral pour (120g total)', '1:20 — 70g spiral pour (190g total)', '1:55 — 60g center pour (250g total), gentle swirl'] },
+      { id: '2023-1', name: 'Boram Um', year: 2023, country: 'Brazil', rank: 1, competition: 'World Brewers Cup (Athens)', coffee: 'Panama Esmeralda Geisha (Washed)', brewer: 'Orea V3', dose: '16g', water: '250g', temp: '92°C', time: '2:35', c40: 26, notes: 'Coarser grind with fast drawdown and structured pulse pours.', steps: ['0:00 — 50g bloom', '0:35 — 50g circular pour (100g total)', '1:10 — 50g circular pour (150g total)', '1:40 — 50g circular pour (200g total)', '2:05 — 50g center pour (250g total)'] },
+      { id: '2023-2', name: 'Giacomo Vannelli', year: 2023, country: 'Italy', rank: 2, competition: 'World Brewers Cup (Athens)', coffee: 'Panama Geisha (Natural)', brewer: 'Hario V60', dose: '16g', water: '240g', temp: '93°C', time: '2:45', c40: 22, notes: 'Balanced floral profile with controlled center pours.', steps: ['0:00 — 48g bloom', '0:40 — 72g pour (120g total)', '1:20 — 60g center pour (180g total)', '1:55 — 60g center pour (240g total)'] },
+      { id: '2023-3', name: 'Savina Giachgia', year: 2023, country: 'Greece', rank: 3, competition: 'World Brewers Cup (Athens)', coffee: 'Panama Geisha (Washed)', brewer: 'Kalita Wave 155', dose: '15g', water: '240g', temp: '92°C', time: '2:50', c40: 25, notes: 'Even saturation with gentle spiral pours.', steps: ['0:00 — 45g bloom', '0:40 — 65g spiral pour (110g total)', '1:20 — 65g spiral pour (175g total)', '2:00 — 65g spiral pour (240g total), drain ~2:50'] },
+      { id: '2022-1', name: 'Sherry Hsu', year: 2022, country: 'Taiwan', rank: 1, competition: 'World Brewers Cup (Melbourne)', coffee: 'Panama Geisha (Washed)', brewer: 'Hario Switch', dose: '20g', water: '280g', temp: '90°C', time: '2:55', c40: 24, notes: 'Closed-valve bloom followed by open percolation and short steep.', steps: ['0:00 — Switch CLOSED: pour 60g bloom', '0:40 — Open valve, pour 100g (160g total)', '1:30 — Close valve, pour 120g (280g total)', '2:15 — Open valve and drain (~2:55)'] },
+      { id: '2022-2', name: 'Elika Liftee', year: 2022, country: 'USA', rank: 2, competition: 'World Brewers Cup (Melbourne)', coffee: 'Panama Geisha (Natural)', brewer: 'Orea V3', dose: '15g', water: '250g', temp: '93°C', time: '2:30', c40: 25, notes: 'High-agitation bloom with low-bypass flat filter.', steps: ['0:00 — 50g bloom, swirl well', '0:35 — 100g steady spiral pour (150g total)', '1:15 — 100g steady spiral pour (250g total), drain ~2:30'] },
+      { id: '2022-3', name: 'Elysia Tan', year: 2022, country: 'Singapore', rank: 3, competition: 'World Brewers Cup (Melbourne)', coffee: 'Panama Geisha (Washed)', brewer: 'Origami Dripper', dose: '15g', water: '240g', temp: '91°C', time: '2:40', c40: 23, notes: 'Sweet and juicy cup using conical paper filters.', steps: ['0:00 — 45g bloom', '0:40 — 75g spiral pour (120g total)', '1:20 — 60g circular pour (180g total)', '1:55 — 60g center pour (240g total), drain ~2:40'] },
+      { id: '2021-1', name: 'Matt Winton', year: 2021, country: 'Switzerland', rank: 1, competition: 'World Brewers Cup (Milan)', coffee: 'Kenya / Panama Competition Blend', brewer: 'Hario V60', dose: '20g', water: '300g', temp: '93°C', time: '3:30', c40: 28, notes: '5 equal 60g pours letting the bed drain nearly dry between each.', steps: ['0:00 — 60g pour, drain near dry', '0:45 — 60g pour (120g total)', '1:30 — 60g pour (180g total)', '2:15 — 60g pour (240g total)', '2:55 — 60g pour (300g total), finish ~3:30'] },
+      { id: '2021-2', name: 'Daiki Hatakeyama', year: 2021, country: 'Japan', rank: 2, competition: 'World Brewers Cup (Milan)', coffee: 'Panama Geisha (Washed)', brewer: 'Hario V60', dose: '16g', water: '240g', temp: '92°C', time: '2:30', c40: 22, notes: 'Finer grind targeting vibrant aromatics and clean finish.', steps: ['0:00 — 40g bloom', '0:35 — 80g spiral pour (120g total)', '1:15 — 60g center pour (180g total)', '1:50 — 60g center pour (240g total), drain ~2:30'] },
+      { id: '2021-3', name: 'Elika Liftee', year: 2021, country: 'USA', rank: 3, competition: 'World Brewers Cup (Milan)', coffee: 'Colombia Pink Bourbon / Geisha', brewer: 'Kalita Wave 185', dose: '18g', water: '290g', temp: '93°C', time: '3:00', c40: 26, notes: 'Steady pulse pouring for round syrupy body.', steps: ['0:00 — 55g bloom', '0:45 — 85g spiral pour (140g total)', '1:30 — 75g spiral pour (215g total)', '2:15 — 75g spiral pour (290g total), drain ~3:00'] },
+      { id: '2019-1', name: 'Du Jianing', year: 2019, country: 'China', rank: 1, competition: 'World Brewers Cup (Boston)', coffee: 'Panama Elida Estate Geisha', brewer: 'Origami Dripper', dose: '15g', water: '240g', temp: '91°C', time: '2:45', c40: 23, notes: 'Two-temperature pour approach for sweet complexity.', steps: ['0:00 — 45g bloom at 91°C', '0:40 — 75g spiral pour at 91°C (120g total)', '1:20 — 60g pour at 88°C (180g total)', '1:55 — 60g pour at 88°C (240g total), drain ~2:45'] },
+      { id: '2018-1', name: 'Emi Fukahori', year: 2018, country: 'Switzerland', rank: 1, competition: 'World Brewers Cup (Belo Horizonte)', coffee: 'Panama Laurina (Natural)', brewer: 'Gina Hybrid', dose: '17g', water: '220g', temp: '95°C', time: '2:50', c40: 26, notes: 'Combined immersion and percolation phases with variable temp.', steps: ['0:00 — Valve CLOSED: 50g bloom at 95°C', '0:45 — Open valve, pour 70g at 95°C (120g total)', '1:30 — Close valve, pour 100g at 80°C (220g total)', '2:15 — Open valve and drain (~2:50)'] },
+      { id: '2016-1', name: 'Tetsu Kasuya', year: 2016, country: 'Japan', rank: 1, competition: 'World Brewers Cup (Dublin)', coffee: 'Washed Ethiopian / Panama Geisha', brewer: 'Hario V60', dose: '20g', water: '300g', temp: '92°C', time: '3:30', c40: 32, notes: 'Famous 4:6 method: 40% controls sweetness/acidity, 60% controls strength.', steps: ['0:00 — 60g pour (1st 40% balance pour)', '0:45 — 60g pour (120g total)', '1:30 — 60g pour (180g total)', '2:15 — 60g pour (240g total)', '2:45 — 60g pour (300g total)'] },
     ];
 
     const RECIPES_STORAGE_KEY = 'grind_converter_custom_recipes_v1';
     const PIN_STORAGE_KEY = 'grind_converter_pinned_v1';
+    const SCALE_STORAGE_KEY = 'grind_converter_scale_v1';
     const DEFAULT_PINNED = ['c40', 'zp6_dial', 'k_ultra', 'fellow_ode2'];
 
     // ==================== MATH & CONVERSION ====================
@@ -637,6 +699,12 @@
       return val.toFixed(1);
     }
 
+    function formatClock(totalSeconds) {
+      const m = Math.floor(totalSeconds / 60);
+      const s = totalSeconds % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
     function convertWithBounds(rawVal, src, dst) {
       const c40 = toC40(rawVal, src);
       const dstVal = fromC40(c40, dst);
@@ -651,7 +719,6 @@
       const minC40 = hasFinerAnchorGap ? pts[0].c40 : toC40(range.min, dst);
       const maxC40 = toC40(range.max, dst);
 
-      // Check strictly against the destination grinder's own capabilities
       if ((hasFinerAnchorGap && c40 < minC40 - 0.1) || dstVal < minSetting - 0.05) {
         return {
           value: dstVal,
@@ -751,12 +818,16 @@
 
     let pinnedGrinders = loadPinned();
     let allRecipes = loadRecipes();
+    let lockedRatio = 16;
 
     // ==================== DOM REFS ====================
     const tabConverter = document.getElementById('tab-converter');
     const tabRecipes = document.getElementById('tab-recipes');
+    const tabLab = document.getElementById('tab-lab');
     const viewConverter = document.getElementById('view-converter');
     const viewRecipes = document.getElementById('view-recipes');
+    const viewLab = document.getElementById('view-lab');
+    const labContent = document.getElementById('lab-content');
 
     const sourceSelect = document.getElementById('source-grinder');
     const targetSelect = document.getElementById('target-grinder');
@@ -823,6 +894,18 @@
         toastEl.classList.remove('opacity-100');
         toastEl.classList.add('opacity-0');
       }, 2200);
+    }
+
+    function openPourTimer(name, sub) {
+      clearInterval(brewTimerInterval);
+      brewTimerInterval = null;
+      brewSeconds = 0;
+      timerTitle.textContent = name || 'Pour Timer';
+      timerSub.textContent = sub || '';
+      timerClock.textContent = '00:00';
+      timerStage.textContent = 'Ready to brew';
+      timerToggleBtn.textContent = 'Start';
+      timerModal.classList.remove('hidden');
     }
 
     // ==================== RENDER FUNCTIONS ====================
@@ -1012,6 +1095,9 @@
       list.forEach((r) => {
         const medal = getMedal(r.rank);
         const type = getDripperType(r.brewer);
+        const stepsHtml = Array.isArray(r.steps) && r.steps.length
+          ? `<ol class="text-[11px] text-neutral-300 space-y-1 bg-surface-850/70 border border-surface-800 rounded-2xl p-3 list-decimal list-inside">${r.steps.map((s) => `<li>${s}</li>`).join('')}</ol>`
+          : (r.notes ? `<p class="text-xs text-neutral-400 leading-relaxed">${r.notes}</p>` : '');
         const card = document.createElement('article');
         card.className = 'bg-surface-900 border border-surface-800 hover:border-surface-700 rounded-3xl p-5 flex flex-col justify-between gap-4 transition-colors';
         card.innerHTML = `
@@ -1020,6 +1106,7 @@
               <div>
                 <h3 class="text-base font-semibold text-white">${medal ? medal + ' ' : ''}${r.name}</h3>
                 <p class="text-xs text-neutral-400">${r.year} &middot; ${r.country}${r.competition ? ` &middot; <span class="text-neutral-300">${r.competition}</span>` : ''}</p>
+                ${r.coffee ? `<p class="text-[11px] text-amber-200/90 mt-1">☕ ${r.coffee}</p>` : ''}
               </div>
               <span class="text-[11px] font-medium text-amber-300 bg-amber-500/10 border border-amber-500/25 px-2.5 py-1 rounded-full shrink-0">
                 ${r.c40} C40
@@ -1032,11 +1119,11 @@
               ${r.temp ? `<span class="bg-surface-850 border border-surface-700 text-neutral-300 px-2.5 py-1 rounded-full">${r.temp}</span>` : ''}
               ${r.time ? `<span class="bg-surface-850 border border-surface-700 text-neutral-300 px-2.5 py-1 rounded-full">${r.time}</span>` : ''}
             </div>
-            ${r.notes ? `<p class="text-xs text-neutral-400 leading-relaxed">${r.notes}</p>` : ''}
+            ${stepsHtml}
           </div>
           <div class="flex gap-2">
-            <button type="button" data-c40="${r.c40}" class="load-recipe-btn flex-1 py-2.5 text-xs font-medium rounded-full bg-surface-850 hover:bg-amber-500 hover:text-surface-950 text-amber-300 border border-surface-700 hover:border-amber-500 transition-colors">
-              Load ${r.c40} C40 →
+            <button type="button" data-c40="${r.c40}" data-dose="${parseFloat(r.dose) || 15}" data-water="${parseFloat(r.water) || 240}" class="load-recipe-btn flex-1 py-2.5 text-xs font-medium rounded-full bg-surface-850 hover:bg-amber-500 hover:text-surface-950 text-amber-300 border border-surface-700 hover:border-amber-500 transition-colors">
+              Load ${r.c40} C40 &amp; Scale →
             </button>
             <button type="button" data-timer-name="${r.name}" data-timer-sub="${r.brewer} · ${r.dose} / ${r.water}${r.time ? ' · Target ' + r.time : ''}" class="open-timer-btn px-4 py-2.5 text-xs font-medium rounded-full bg-surface-850 hover:bg-surface-800 text-neutral-200 border border-surface-700 transition-colors shrink-0">
               Timer
@@ -1049,11 +1136,20 @@
       document.querySelectorAll('.load-recipe-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           const c40Val = Number(btn.dataset.c40);
+          const doseVal = Number(btn.dataset.dose) || 15;
+          const waterVal = Number(btn.dataset.water) || 240;
+          doseInput.value = doseVal;
+          waterInput.value = waterVal;
+          lockedRatio = doseVal > 0 ? waterVal / doseVal : 16;
+          saveScaleState(doseVal, waterVal, lockedRatio);
+          updateRatio();
+          drawerPanel.classList.remove('hidden');
+          drawerChevron.textContent = '▴';
           sourceSelect.value = 'c40';
           syncSliderBounds('c40');
           updateAll(c40Val);
           switchTab('converter');
-          showToast(`Loaded ${c40Val} C40 clicks`);
+          showToast(`Loaded ${c40Val} C40 (${doseVal}g / ${waterVal}g · 1:${lockedRatio.toFixed(1)})`);
         });
       });
 
@@ -1064,22 +1160,42 @@
       });
     }
 
-    function formatClock(sec) {
-      const m = Math.floor(sec / 60);
-      const s = sec % 60;
-      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    function loadScaleState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(SCALE_STORAGE_KEY));
+        if (saved && saved.dose > 0 && saved.water > 0) {
+          doseInput.value = saved.dose;
+          waterInput.value = saved.water;
+          lockedRatio = saved.ratio > 0 ? saved.ratio : saved.water / saved.dose;
+        }
+      } catch (e) {}
     }
 
-    function openPourTimer(name, sub) {
-      clearInterval(brewTimerInterval);
-      brewTimerInterval = null;
-      brewSeconds = 0;
-      timerTitle.textContent = name;
-      timerSub.textContent = sub;
-      timerClock.textContent = '00:00';
-      timerStage.textContent = 'Ready to brew';
-      timerToggleBtn.textContent = 'Start';
-      timerModal.classList.remove('hidden');
+    function saveScaleState(dose, water, ratio = lockedRatio) {
+      try {
+        localStorage.setItem(SCALE_STORAGE_KEY, JSON.stringify({ dose, water, ratio }));
+      } catch (e) {}
+    }
+
+    function updateRatio() {
+      ratioReadout.textContent = lockedRatio > 0 ? `1:${lockedRatio.toFixed(1)}` : '—';
+    }
+
+    function loadScaleState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(SCALE_STORAGE_KEY));
+        if (saved && saved.dose > 0 && saved.water > 0) {
+          doseInput.value = saved.dose;
+          waterInput.value = saved.water;
+          lockedRatio = saved.water / saved.dose;
+        }
+      } catch (e) {}
+    }
+
+    function saveScaleState(dose, water) {
+      try {
+        localStorage.setItem(SCALE_STORAGE_KEY, JSON.stringify({ dose, water }));
+      } catch (e) {}
     }
 
     function updateRatio() {
@@ -1088,31 +1204,84 @@
       ratioReadout.textContent = dose > 0 ? `1:${(water / dose).toFixed(1)}` : '—';
     }
 
-    function switchTab(tab) {
-      if (tab === 'converter') {
-        viewConverter.classList.remove('hidden');
-        viewRecipes.classList.add('hidden');
-        tabConverter.className = 'px-4 py-1.5 text-sm font-medium rounded-full transition-all bg-amber-500 text-surface-950 shadow-sm';
-        tabRecipes.className = 'px-4 py-1.5 text-sm font-medium rounded-full transition-all text-neutral-400 hover:text-neutral-100';
+    function renderLab(section = 'winners') {
+      document.querySelectorAll('.lab-sub').forEach((btn) => {
+        if (btn.dataset.lab === section) {
+          btn.className = 'lab-sub px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-amber-500 text-surface-950 transition-colors';
+        } else {
+          btn.className = 'lab-sub px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-surface-850 text-neutral-300 border border-surface-700 hover:border-surface-600 transition-colors';
+        }
+      });
+      if (section === 'winners') {
+        labContent.innerHTML = allRecipes
+          .filter((r) => r.rank === 1)
+          .map((r) => `
+            <div class="bg-surface-900 border border-surface-800 rounded-3xl p-5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-sm font-semibold text-white">🥇 ${r.year} — ${r.name}</h3>
+                <span class="text-[11px] font-mono text-amber-300 bg-amber-500/10 border border-amber-500/25 px-2 py-0.5 rounded-full">${r.c40} C40</span>
+              </div>
+              <p class="text-xs text-neutral-400">${r.country} &middot; ${r.brewer}</p>
+              <p class="text-xs text-amber-200/90">☕ ${r.coffee || 'Competition Lot'}</p>
+            </div>
+          `).join('');
+      } else if (section === 'pairings') {
+        const pairs = [
+          { title: 'Clarity-First (Light Roasts / Geisha)', desc: '1Zpresso ZP6 Special, Fiorenzato Pietro (M-Modal), or Timemore Sculptor 078 paired with V60, Origami, or Solo Dripper.' },
+          { title: 'Balanced Sweetness (All-Rounder)', desc: 'Comandante C40 MK4, 1Zpresso K-Ultra, or Fellow Ode Gen 2 paired with Orea V4, Hario Switch, or Kalita Wave.' },
+          { title: 'No-Bypass / High Extraction', desc: 'Coarser settings (28–33 C40) on NextLevel Pulsar or Hario Switch closed-valve recipes to prevent astringency.' },
+          { title: 'Body & Espresso-Forward', desc: 'Niche Zero, Turin DF64 Gen 2, or 1Zpresso J-Ultra for syrupy body and traditional texture.' }
+        ];
+        labContent.innerHTML = pairs.map((p) => `
+          <div class="bg-surface-900 border border-surface-800 rounded-3xl p-5 space-y-1.5">
+            <h3 class="text-sm font-semibold text-white">${p.title}</h3>
+            <p class="text-xs text-neutral-400 leading-relaxed">${p.desc}</p>
+          </div>
+        `).join('');
       } else {
-        viewConverter.classList.add('hidden');
-        viewRecipes.classList.remove('hidden');
-        tabRecipes.className = 'px-4 py-1.5 text-sm font-medium rounded-full transition-all bg-amber-500 text-surface-950 shadow-sm';
-        tabConverter.className = 'px-4 py-1.5 text-sm font-medium rounded-full transition-all text-neutral-400 hover:text-neutral-100';
+        const waters = [
+          { title: 'Light Roast Filter (Floral / Clarity)', spec: 'GH 40–60 ppm · KH 15–25 ppm', note: 'Low buffer preserves sparkling acidity in washed Geishas and Ethiopians.' },
+          { title: 'Balanced Competition Water', spec: 'GH 60–80 ppm · KH 25–40 ppm', note: 'Sweet spot used across many World Brewers Cup routines for roundness.' },
+          { title: 'Full-Body / Darker Filter', spec: 'GH 80–110 ppm · KH 40–50 ppm', note: 'Higher buffer tames sharp bitterness and highlights chocolate/caramel notes.' },
+          { title: 'Quick DIY Rule', spec: 'Distilled + Mineral Packet', note: 'Start with 0 ppm distilled/RO water and add Lotus, Third Wave Water, or custom Mg/Ca drops.' }
+        ];
+        labContent.innerHTML = waters.map((w) => `
+          <div class="bg-surface-900 border border-surface-800 rounded-3xl p-5 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-semibold text-white">${w.title}</h3>
+              <span class="text-[11px] font-mono text-sky-300 bg-sky-500/10 border border-sky-500/25 px-2.5 py-0.5 rounded-full">${w.spec}</span>
+            </div>
+            <p class="text-xs text-neutral-400 leading-relaxed">${w.note}</p>
+          </div>
+        `).join('');
       }
+    }
+
+    function switchTab(tab) {
+      viewConverter.classList.toggle('hidden', tab !== 'converter');
+      viewRecipes.classList.toggle('hidden', tab !== 'recipes');
+      viewLab.classList.toggle('hidden', tab !== 'lab');
+
+      const activeClass = 'px-4 py-1.5 text-sm font-medium rounded-full transition-all bg-amber-500 text-surface-950 shadow-sm';
+      const inactiveClass = 'px-4 py-1.5 text-sm font-medium rounded-full transition-all text-neutral-400 hover:text-neutral-100';
+      tabConverter.className = tab === 'converter' ? activeClass : inactiveClass;
+      tabRecipes.className = tab === 'recipes' ? activeClass : inactiveClass;
+      tabLab.className = tab === 'lab' ? activeClass : inactiveClass;
     }
 
     // ==================== EVENT LISTENERS ====================
     tabConverter.addEventListener('click', () => switchTab('converter'));
     tabRecipes.addEventListener('click', () => switchTab('recipes'));
+    tabLab.addEventListener('click', () => switchTab('lab'));
 
-    sourceSelect.addEventListener('change', () => {
-      const src = sourceSelect.value;
-      const prevEquiv = Number(sourceInput.value);
-      syncSliderBounds(src);
-      updateAll(prevEquiv);
+    document.querySelectorAll('.lab-sub').forEach((btn) => {
+      btn.addEventListener('click', () => renderLab(btn.dataset.lab));
     });
 
+    sourceSelect.addEventListener('change', () => {
+      syncSliderBounds(sourceSelect.value);
+      updateAll(fromC40(21, sourceSelect.value));
+    });
     targetSelect.addEventListener('change', () => updateAll());
 
     swapBtn.addEventListener('click', () => {
@@ -1168,6 +1337,8 @@
 
     addRecipeForm.addEventListener('submit', (e) => {
       e.preventDefault();
+      const rawNotes = document.getElementById('rec-notes').value.trim();
+      const stepLines = rawNotes.split('\n').map((l) => l.trim()).filter(Boolean);
       const newRecipe = {
         id: 'custom-' + Date.now(),
         name: document.getElementById('rec-name').value.trim(),
@@ -1175,18 +1346,20 @@
         country: document.getElementById('rec-country').value.trim(),
         rank: Number(document.getElementById('rec-rank').value),
         competition: document.getElementById('rec-competition').value.trim() || 'Custom Recipe',
+        coffee: document.getElementById('rec-coffee').value.trim(),
         brewer: document.getElementById('rec-brewer').value.trim(),
         dose: document.getElementById('rec-dose').value.trim(),
         water: document.getElementById('rec-water').value.trim(),
         temp: document.getElementById('rec-temp').value.trim(),
         time: document.getElementById('rec-time').value.trim(),
         c40: Number(document.getElementById('rec-c40').value),
-        notes: document.getElementById('rec-notes').value.trim(),
+        notes: stepLines.length <= 1 ? rawNotes : '',
+        steps: stepLines.length > 1 ? stepLines : [],
       };
       try {
-        const existing = JSON.parse(localStorage.getItem(RECIPES_STORAGE_KEY)) || [];
-        existing.unshift(newRecipe);
-        localStorage.setItem(RECIPES_STORAGE_KEY, JSON.stringify(existing));
+        const custom = JSON.parse(localStorage.getItem(RECIPES_STORAGE_KEY)) || [];
+        custom.unshift(newRecipe);
+        localStorage.setItem(RECIPES_STORAGE_KEY, JSON.stringify(custom));
       } catch (err) {}
       allRecipes = loadRecipes();
       populateRecipeFilters();
@@ -1196,7 +1369,36 @@
       showToast('Recipe saved!');
     });
 
-    // ==================== INIT ====================
+    doseInput.addEventListener('input', () => {
+      const dose = Number(doseInput.value);
+      if (dose > 0 && lockedRatio > 0) {
+        const newWater = Math.round(dose * lockedRatio);
+        waterInput.value = newWater;
+        saveScaleState(dose, newWater, lockedRatio);
+      }
+      updateRatio();
+    });
+
+    waterInput.addEventListener('input', () => {
+      const water = Number(waterInput.value);
+      if (water > 0 && lockedRatio > 0) {
+        const newDose = Math.round((water / lockedRatio) * 2) / 2;
+        doseInput.value = newDose;
+        saveScaleState(newDose, water, lockedRatio);
+      }
+      updateRatio();
+    });
+
+    waterInput.addEventListener('input', () => {
+      const water = Number(waterInput.value) || 0;
+      if (water > 0 && lockedRatio > 0) {
+        const newDose = Math.round((water / lockedRatio) * 2) / 2;
+        doseInput.value = newDose;
+        saveScaleState(newDose, water);
+      }
+      updateRatio();
+    });
+
     drawerToggle.addEventListener('click', () => {
       const hidden = drawerPanel.classList.toggle('hidden');
       drawerChevron.textContent = hidden ? '▾' : '▴';
@@ -1213,9 +1415,6 @@
       updateAll(fromC40(c40 + 1, sourceSelect.value));
       showToast('Nudged 1 C40 click coarser');
     });
-
-    doseInput.addEventListener('input', updateRatio);
-    waterInput.addEventListener('input', updateRatio);
 
     closeTimerModal.addEventListener('click', () => {
       clearInterval(brewTimerInterval);
@@ -1248,13 +1447,16 @@
       timerToggleBtn.textContent = 'Start';
     });
 
+    // ==================== INIT ====================
     populateDropdowns();
     populatePinDropdown();
     syncSliderBounds(sourceSelect.value);
     updateAll(21);
+    loadScaleState();
     updateRatio();
     populateRecipeFilters();
     renderRecipes();
+    renderLab('winners');
   </script>
 </body>
 </html>
